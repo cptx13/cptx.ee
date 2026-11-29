@@ -109,6 +109,7 @@ var feedSources = []struct {
 	{"Bunnie Studios", "https://www.bunniestudios.com/blog/?feed=rss2"},
 	{"Privacy Guides", "https://www.privacyguides.org/articles/feed_rss_created.xml"},
 	{"Import AI", "https://jack-clark.net/feed/"},
+	{"Fronteras", "https://fronterasblog.com/feed/"},
 }
 
 func loadFeedCache() (*FeedCache, error) {

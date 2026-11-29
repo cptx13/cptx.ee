@@ -31,6 +31,7 @@ Some links I like to have at hand,
 * [Privacy Guides Blog](https://www.privacyguides.org/articles/)
 * [Brutalist Report](https://brutalist.report/)
 * [Import AI by Jack Clark](https://jack-clark.net/)
+* [Fronteras](https://fronterasblog.com/)
 
 #### Databases/Archives
 * [The New York Public Library](https://digitalcollections.nypl.org/)
