@@ -19,7 +19,7 @@ Leaving aside all the countless hours in front of a blank page, my writing journ
 
 To a certain extent, I have been lucky enough to be able to propagate ideas as if I had a magic wand to command the words as I pleased, and to a certain extent I suffered the same consequences as the innocent [apprentice](https://www.youtube.com/watch?v=snB8u_G3jVI). My biggest challenge was never the need for inspiration nor the discipline to finish what had been started, rather making it stop.
 
-Most of my early adulthood has been construed around the perception that I was a good writer. Friends, family and fools have, to a certain extent, consumed my rambling. No one was aware that the young apprentice and his writing had gotten out of control, and in my wait for a solution I had to see the brooms overflow what I now call my closet of unfinished tales.
+Most of my early adulthood has been constructed around the perception that I was a good writer. Friends, family and fools have, to a certain extent, consumed my rambling. No one was aware that the young apprentice and his writing had gotten out of control, and in my wait for a solution I had to see the brooms overflow what I now call my closet of unfinished tales.
 
 My ideas and incomplete paragraphs came by easily, and as a not too humble sorcerer (or writer) I further clothed my ego, and not long after that I was confidently wearing the same robes as the [Emperor](https://en.wikipedia.org/wiki/The_Emperor%27s_New_Clothes), and no one really told me what was going on.
 
@@ -132,7 +132,7 @@ Writing has never been free, but a website makes the bill visible. This is what 
 - **Proton**, for the mail behind carlos@cptx.ee: 12.99 € a month.
 - **exe.dev**, the small virtual machine that serves these pages: 18.03 € a month.
 - **Claude**, the assistant that builds and looks after the machinery: 22.43 € a month.
-- **Domains**: 11.15 € a year for each of cptx.ee, notai.ee and templat.ee. I keep the other two because I still want to bring them back, and [templat.ee](/pockets/workbench/templat-ee/) is next in line for a revamp.
+- **Domains**: 11.15 € a year for each of cptx.ee, notai.ee and templat.ee. I keep the other two because I still want to bring them back, and [templat.ee](https://templat.ee) is next in line for a revamp.
 
 That is 53.45 € a month, or around 675 € a year, just for the lights to stay on.
 
@@ -199,7 +199,7 @@ It started with **Javier**, my grandfather's cousin, and the postcards he used t
 
 To my brother **Rodrigo**, who taught me most of what I know about writing. Whatever is good in these pages has his fingerprints on it; the rest is my own doing.
 
-To **Gonzalo**, my childhood friend from Spain, who made me curious about data long before I knew what to do with it. In early 2018 we dreamt up Kont, a contract management system that never left our conversations; we dreamt even bigger with Monke Investments, our crazy idea of an early-stage investment firm of our own. Some of those dreams live on in [templat.ee](/pockets/workbench/templat-ee/), which is as much his as it is mine.
+To **Gonzalo**, my childhood friend from Spain, who made me curious about data long before I knew what to do with it. In early 2018 we dreamt up Kont, a contract management system that never left our conversations; we dreamt even bigger with Monke Investments, our crazy idea of an early-stage investment firm of our own. Some of those dreams live on in [templat.ee](https://templat.ee), which is as much his as it is mine.
 
 To **Dario**, who introduced me to [exe.dev](https://exe.dev), the little machine that serves these words, and who wrote [htmlc](https://github.com/dhamidi/htmlc) and [dispatch](https://github.com/dhamidi/dispatch), the template engine and router this very site runs on. He helped me with my first steps in HTML, and he pushes my curiosity over every coffee at Rocket Bean. Somewhere between one V60 and the next, we keep dreaming about a coworking space of our own. One day it will be a reality.
 
