@@ -29,6 +29,7 @@ A small Go server renders markdown into HTML pages. No JavaScript framework, no 
 
 - **Stack:** Go, [htmlc](https://github.com/dhamidi/htmlc) (server-side `.vue` templates), [dispatch](https://github.com/dhamidi/dispatch) (routing), [goldmark](https://github.com/yuin/goldmark) (markdown) and [gofeed](https://github.com/mmcdole/gofeed) (reads the blogs I follow for [reads](https://cptx.ee/addons/reads/)).
 - **Writing** happens in an [Obsidian](https://obsidian.md/) vault; published pieces are copied here as markdown under `content/`.
+- **AI:** the code and the machinery are built and maintained with the help of AI ([Claude](https://claude.ai) and the agent on exe.dev). The texts are not: AI may fix frontmatter, filenames and links, never the writing. See [*The apprentice and the brooms*](https://cptx.ee/croquis/202611291/).
 - **Hosting:** an [exe.dev](https://exe.dev) VM checks this repository every minute. When `main` moves, it builds the new version, swaps it in only if it starts and answers its health check, and keeps the previous one otherwise.
 - **Checks:** every push runs [`scripts/check.sh`](scripts/check.sh) (build, tests, content lint, a snapshot of all ~3,000 URLs so none silently disappear, and a request to every page). On `main`, CI then waits for the live site to report the new commit and smoke-tests it.
 - **Photos and book covers** live only on the server, not in git.

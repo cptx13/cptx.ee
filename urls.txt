@@ -597,6 +597,7 @@
 /croquis/202603121/
 /croquis/202610071/
 /croquis/202611171/
+/croquis/202611291/
 /legaldocs/
 /legaldocs/cookies/
 /legaldocs/how-it-works/
@@ -852,6 +853,7 @@
 /posts/croquis/sólo-queda-uno/
 /posts/croquis/tampoco-es-para-tanto/
 /posts/croquis/terraza-marbelli/
+/posts/croquis/the-apprentice-and-the-brooms/
 /posts/croquis/the-good-old-days/
 /posts/croquis/the-river-alph/
 /posts/croquis/tiempo-de-toros/

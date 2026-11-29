@@ -1,7 +1,7 @@
 ---
 title: "manifesto"
 author: cptx
-date: 2026-11-22
+date: 2026-11-29
 draft: false
 categories: ["manifesto"]
 tags: [manifesto]
@@ -24,6 +24,7 @@ Since creating this site, I have developed various ways to organize my existing 
 - **one source, many shapes**: the same files become pages, a feed, maps and heatmaps, without ever being rewritten for a platform.
 - **quiet by design**: no ads, no trackers, no cookies, no accounts. Pages are rendered on the server and read fine without JavaScript.
 - **nothing disappears**: old links keep working; removed pages redirect to where their content went.
+- **the words are mine**: AI helps me build and run this site, but it does not write here. It can fix a filename, a date or a broken link; every sentence on cptx.ee is written by me. Why, and what it costs, is in [*The apprentice and the brooms*](/croquis/202611291/).
 
 ---
 
@@ -31,7 +32,7 @@ Since creating this site, I have developed various ways to organize my existing 
 
 **Writing.** Everything is written in my [Obsidian](https://obsidian.md/) vault, *Mathom*. Drafts stay there; when a piece is ready, it is copied into the site's repository as markdown, keeping the vault-only notes behind.
 
-**Code.** cptx.ee is a small [Go](https://go.dev/) application. [goldmark](https://github.com/yuin/goldmark) turns markdown into HTML, [htmlc](https://github.com/dhamidi/htmlc) renders the templates on the server and [dispatch](https://github.com/dhamidi/dispatch) handles the URLs. The source code and every published text live on [GitHub](https://github.com/cptx13/cptx.ee).
+**Code.** cptx.ee is a small [Go](https://go.dev/) application, built and maintained with the help of AI ([Claude](https://claude.ai) and the agent on exe.dev); the writing never goes through it. [goldmark](https://github.com/yuin/goldmark) turns markdown into HTML, [htmlc](https://github.com/dhamidi/htmlc) renders the templates on the server and [dispatch](https://github.com/dhamidi/dispatch) handles the URLs. The source code and every published text live on [GitHub](https://github.com/cptx13/cptx.ee).
 
 **Publishing.** The site runs on a small [exe.dev](https://exe.dev) virtual machine that checks GitHub every minute. When something new arrives, it builds the site, starts it, checks that it answers, and only then replaces the running version; if anything fails, the previous version stays up. Every change is also tested on GitHub before and after it goes live: the build, that no existing URL breaks, and the live pages.
 
@@ -43,7 +44,7 @@ Since creating this site, I have developed various ways to organize my existing 
 
 My works are organized and distributed using the following system:
 
-- **[croquis](/categories/croquis/)** are quick, often rough notes made to capture the essence or form of a subject that may lead to more detailed work.
+- **[croquis](/categories/croquis/)** are quick, often rough notes made to capture the essence or form of a subject that may lead to more detailed work. Since November 2026, croquis tagged **#retales** are a new chapter: forgotten texts and tales, retold and repurposed like scraps of fabric.
 
 - **[rimas](/rimas/)** are poems. The name is the Spanish word for "rhyme," which I first used for my earlier poems to mark the quality and immediacy of some works.
 

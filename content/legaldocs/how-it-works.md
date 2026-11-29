@@ -1,7 +1,7 @@
 ---
 title: "How this site works"
 author: cptx
-date: 2026-11-26
+date: 2026-11-29
 draft: false
 lang: en
 summary: "Where the writing comes from, what runs the site, and what is (and isn't) loaded in your browser."
@@ -16,6 +16,7 @@ Everything starts as a note in [Obsidian](https://obsidian.md/), on my own compu
 - Pages are plain HTML and CSS. The few scripts are tiny and only add conveniences (switching the theme, sharing a view, browsing photos, telling the [readers](/addons/readers/) counter that a person is on the page); every page works without them.
 - The font is [JetBrains Mono](https://www.jetbrains.com/lp/mono/), served from this site.
 - Photos, book covers and record covers are stored on the server, not in the repository.
+- The code is built and maintained with the help of AI ([Claude](https://claude.ai) and the agent on exe.dev). The writing is not: every text here is mine, and AI only touches filenames, dates and links. Your visit never involves an AI service.
 
 ## What your browser loads
 
