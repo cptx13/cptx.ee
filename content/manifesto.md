@@ -32,7 +32,7 @@ Since creating this site, I have developed various ways to organize my existing 
 
 **Writing.** Everything is written in my [Obsidian](https://obsidian.md/) vault, *Mathom*. Drafts stay there; when a piece is ready, it is copied into the site's repository as markdown, keeping the vault-only notes behind.
 
-**Code.** cptx.ee is a small [Go](https://go.dev/) application, built and maintained with the help of AI ([Claude](https://claude.ai) and the agent on exe.dev); the writing never goes through it. [goldmark](https://github.com/yuin/goldmark) turns markdown into HTML, [htmlc](https://github.com/dhamidi/htmlc) renders the templates on the server and [dispatch](https://github.com/dhamidi/dispatch) handles the URLs. The source code and every published text live on [GitHub](https://github.com/cptx13/cptx.ee).
+**Code.** cptx.ee is a small [Go](https://go.dev/) application, built and maintained with the help of AI ([Claude](https://claude.ai) and the agent on exe.dev); it never writes the texts. [goldmark](https://github.com/yuin/goldmark) turns markdown into HTML, [htmlc](https://github.com/dhamidi/htmlc) renders the templates on the server and [dispatch](https://github.com/dhamidi/dispatch) handles the URLs. The source code and every published text live on [GitHub](https://github.com/cptx13/cptx.ee).
 
 **Publishing.** The site runs on a small [exe.dev](https://exe.dev) virtual machine that checks GitHub every minute. When something new arrives, it builds the site, starts it, checks that it answers, and only then replaces the running version; if anything fails, the previous version stays up. Every change is also tested on GitHub before and after it goes live: the build, that no existing URL breaks, and the live pages.
 
