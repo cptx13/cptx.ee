@@ -32,6 +32,22 @@ Some links I like to have at hand,
 * [Brutalist Report](https://brutalist.report/)
 * [Import AI by Jack Clark](https://jack-clark.net/)
 * [Fronteras](https://fronterasblog.com/)
+* [New Polity](https://newpolity.com/)
+* [computer.rip by J. B. Crawford](https://computer.rip/)
+* [Cameron Bowen](https://wcameronbowen.com/)
+* [vermaden by Slawomir Wojtczak](https://vermaden.wordpress.com/)
+* [Aidan (emhmki)](https://web.emhmki.org/)
+* [bgstack15](https://bgstack15.ddns.net/blog/)
+* [datagubbe by Carl Svensson](https://datagubbe.se/)
+* [Bradley Taunt](https://btxx.org/)
+* [Tyler Cipriani](https://tylercipriani.com/)
+* [Jacob W Smith](https://jacobwsmith.xyz/)
+* [Russell Graves](https://www.sevarg.net/)
+* [LINMOB by Peter](https://linmob.net/)
+* [cozynet by Garry](https://cozynet.org/)
+* [Luke Smith](https://lukesmith.xyz/)
+* [Cadence](https://cadence.moe/)
+* [Matt Fuller](https://www.over-yonder.net/~fullermd/)
 
 #### Databases/Archives
 * [The New York Public Library](https://digitalcollections.nypl.org/)
@@ -45,6 +61,14 @@ Some links I like to have at hand,
 * [Killed by Google](https://killedbygoogle.com/)
 * [Organized Crime and Corruption Reporting Project](https://www.occrp.org/en)
 * [East Asian Graphics Archive](https://eastasiangraphicsarchive.com/)
+
+#### Aggregators
+* [LWN.net](https://lwn.net/)
+* [N-O-D-E](https://n-o-d-e.net/)
+* [Lobsters](https://lobste.rs/)
+* [OSnews](https://www.osnews.com/)
+* [Phoronix](https://www.phoronix.com/)
+* [512KB Club](https://512kb.club/)
 
 #### Art
 * [Poorly Drawn Lines](https://poorlydrawnlines.com/)

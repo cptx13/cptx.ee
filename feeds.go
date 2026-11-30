@@ -110,6 +110,20 @@ var feedSources = []struct {
 	{"Privacy Guides", "https://www.privacyguides.org/articles/feed_rss_created.xml"},
 	{"Import AI", "https://jack-clark.net/feed/"},
 	{"Fronteras", "https://fronterasblog.com/feed/"},
+	{"New Polity", "https://newpolity.com/blog/rss.xml"},
+	{"computer.rip", "https://computer.rip/rss.xml"},
+	{"Cameron Bowen", "https://wcameronbowen.com/blog/atom.xml"},
+	{"vermaden", "https://vermaden.wordpress.com/feed/"},
+	{"bgstack15", "https://bgstack15.ddns.net/blog/rss.xml"},
+	{"datagubbe", "https://datagubbe.se/atom.xml"},
+	{"Bradley Taunt", "https://btxx.org/index.rss"},
+	{"Tyler Cipriani", "https://tylercipriani.com/feed.xml"},
+	{"Jacob W Smith", "https://jacobwsmith.xyz/rss.xml"},
+	{"Russell Graves", "https://www.sevarg.net/feed.xml"},
+	{"LINMOB", "https://linmob.net/feed.xml"},
+	{"cozynet", "https://cozynet.org/feed/"},
+	{"Luke Smith", "https://lukesmith.xyz/index.xml"},
+	{"Cadence", "https://cadence.moe/blog/rss.xml"},
 }
 
 func loadFeedCache() (*FeedCache, error) {
