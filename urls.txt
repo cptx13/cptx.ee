@@ -598,6 +598,7 @@
 /croquis/202610071/
 /croquis/202611171/
 /croquis/202611291/
+/croquis/202611301/
 /legaldocs/
 /legaldocs/cookies/
 /legaldocs/how-it-works/
@@ -727,6 +728,7 @@
 /posts/croquis/flores-de-ayer/
 /posts/croquis/flores-de-mayo/
 /posts/croquis/flores-verdes/
+/posts/croquis/footsteps-towards-home/
 /posts/croquis/garabatos/
 /posts/croquis/golf/
 /posts/croquis/granos-de-café/
