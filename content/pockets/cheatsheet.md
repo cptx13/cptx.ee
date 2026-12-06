@@ -61,6 +61,7 @@ Some links I like to have at hand,
 * [Killed by Google](https://killedbygoogle.com/)
 * [Organized Crime and Corruption Reporting Project](https://www.occrp.org/en)
 * [East Asian Graphics Archive](https://eastasiangraphicsarchive.com/)
+* [Cryptography Incident Review Group](https://cirg.org/)
 
 #### Aggregators
 * [LWN.net](https://lwn.net/)
@@ -69,6 +70,7 @@ Some links I like to have at hand,
 * [OSnews](https://www.osnews.com/)
 * [Phoronix](https://www.phoronix.com/)
 * [512KB Club](https://512kb.club/)
+* [Agence Europe](https://agenceurope.eu/en/home.html)
 
 #### Art
 * [Poorly Drawn Lines](https://poorlydrawnlines.com/)
@@ -79,8 +81,10 @@ Some links I like to have at hand,
 * [The Door of Perception](https://doorofperception.com/)
 * [The Stormtrooper Obsession](https://stormtrooperobsession.com/)
 * [The Restroom Archive](https://restroomarchive.com/)
+* [Brutalist Websites](https://brutalistwebsites.com/)
 
 #### Fun
 * [No Meat Proxy](https://nomeatproxy.com/)
 * [Don't ask to ask, just ask](https://dontasktoask.com/)
 * [No Hello](https://nohello.net/en/)
+* [Choose Boring Technology](https://boringtechnology.club/)

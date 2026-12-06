@@ -10,6 +10,9 @@ toc: false
 ---
 Some books I have enjoyed recently.
 
+#### 2026.12
+* _Ancient Sorceries: The Adventures of John Silence_ (2024) by Algernon Blackwood
+
 #### 2026.11
 * _The Man Who Planted Trees_ (1953) by Jean Giono (translated by Barbara Bray)
 
