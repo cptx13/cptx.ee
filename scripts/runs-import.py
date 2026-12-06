@@ -209,7 +209,9 @@ def build(track, feats, places, old):
     H = round(h * S)
     f = lambda p: ((p[0] - x0) * S, (y1 - p[1]) * S)
     layers = {k: [] for k in ["sea", "park", "beach", "rail", "path", "street", "road", "main"]}
-    big = box(x0 - 3000, y0 - 3000, x1 + 3000, y1 + 3000)
+    # coastlines end where the fetched area ends: close the sea against that edge
+    allp = [P.xy(*q) for _, g in feats for q in g]
+    big = box(min(p[0] for p in allp) - 1, min(p[1] for p in allp) - 1, max(p[0] for p in allp) + 1, max(p[1] for p in allp) + 1)
     coast = [LineString([P.xy(*q) for q in g]) for k, g in feats if k == "K"]
     for pg in sea_polygons(coast, big):
         for q in getattr(pg.intersection(frame), "geoms", [pg.intersection(frame)]):
