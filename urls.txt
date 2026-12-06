@@ -413,6 +413,12 @@
 /archives/library/9798855413786/
 /archives/library/manual-a-fuego-lento/
 /archives/library/manual-lilla-de-la-calma/
+/archives/runs/
+/archives/runs/first-back/
+/archives/runs/fish-market/
+/archives/runs/harbours/
+/archives/runs/kalma/
+/archives/runs/telliskivi/
 /archives/vinyl/
 /archives/vinyl/abba-best-of/
 /archives/vinyl/abba-super-trouper/
@@ -622,6 +628,7 @@
 /pockets/workbench/
 /pockets/workbench/cptx-ee/
 /pockets/workbench/darkos/
+/pockets/workbench/every-street/
 /pockets/workbench/grapheneos/
 /pockets/workbench/ipod/
 /pockets/workbench/kindle/

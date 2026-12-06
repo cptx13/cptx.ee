@@ -18,7 +18,7 @@ Read the rest in the **[manifesto](https://cptx.ee/manifesto/)**.
 | [photos](https://cptx.ee/photos/) | Photographs by place and year |
 | [addons](https://cptx.ee/addons/) | Playful views of the archive: a heatmap of every post, on this day, city lights, most used words, the articles I kept next to the latest from the blogs I follow, and readers |
 | [pockets](https://cptx.ee/pockets/) | Things I carry around: books I'm reading, links, and the workbench, my projects with a guide each |
-| [archives](https://cptx.ee/archives/) | The books I wrote, a library of the books Merzeede and I own, our vinyl records and our films |
+| [archives](https://cptx.ee/archives/) | The books I wrote, a library of the books Merzeede and I own, our vinyl records, our films, and the loops I run, drawn on maps of Tallinn |
 | [newsletter](https://cptx.ee/newsletter/) | A weekly issue by email, in English and Spanish; every issue is kept on the [kiosk](https://cptx.ee/newsletter/kiosk/) |
 
 New croquis and rimas are also published as an [RSS feed](https://cptx.ee/index.xml), and the site can be searched at [/search](https://cptx.ee/search/).
@@ -33,6 +33,7 @@ A small Go server renders markdown into HTML pages. No JavaScript framework, no 
 - **Hosting:** an [exe.dev](https://exe.dev) VM checks this repository every minute. When `main` moves, it builds the new version, swaps it in only if it starts and answers its health check, and keeps the previous one otherwise.
 - **Checks:** every push runs [`scripts/check.sh`](scripts/check.sh) (build, tests, content lint, a snapshot of all ~3,000 URLs so none silently disappear, and a request to every page). On `main`, CI then waits for the live site to report the new commit and smoke-tests it.
 - **Photos and book covers** live only on the server, not in git.
+- **Runs:** [`scripts/runs-import.py`](scripts/runs-import.py) turns an OpenTracks recording into `data/runs/<slug>.json`: the loop closed on itself (no start, no finish, no times), its distance, and the streets, parks and sea around it from [OpenStreetMap](https://www.openstreetmap.org/copyright), fetched once and stored as SVG paths. The server draws the map from that file, so pages load no map tiles from anyone. The raw recordings stay off git.
 - **Newsletter:** issues are markdown files too (`content/newsletter/NNN.md`, Spanish `NNN.es.md`), drafted by [`scripts/newsletter-draft.py`](scripts/newsletter-draft.py). Once an issue is live, CI sends it through [Buttondown](https://buttondown.com) as one bilingual email ([`scripts/newsletter-send.py`](scripts/newsletter-send.py)); Buttondown handles sign-ups, confirmation and unsubscribes. Open and click tracking are off.
 
 ```
@@ -48,6 +49,7 @@ content/*.md ──► GitHub (main) ──► check ──► VM pulls, builds,
 | `pages/`, `components/` | Page templates (`.vue`, rendered on the server) |
 | `static/` | CSS, small JS files, fonts, icons |
 | `data/library/` | The library: Libib export, shelves, overrides, generated `books.json`; the vinyl list `vinyl.csv` and generated `vinyl.json`; the film list `films.csv` and generated `films.json` |
+| `data/runs/` | One JSON file per run: title, distance, the loop and its map as SVG paths, the places along the way (made by `scripts/runs-import.py`) |
 | `data/reads.tsv` | Articles I kept (title, author, link), shown on `/addons/reads/` |
 | `data/workbench/` | One markdown file per project: hardware, software, guide, notes |
 | `main.go` | Startup and routes |
@@ -58,6 +60,7 @@ content/*.md ──► GitHub (main) ──► check ──► VM pulls, builds,
 | `library.go` | Archives and library pages |
 | `vinyl.go` | The vinyl crate (`/archives/vinyl/`): records, square covers, listen links |
 | `films.go` | The film shelf (`/archives/films/`): films, posters, where-to-watch links |
+| `runs.go` | The runs (`/archives/runs/`): the loops, their maps and the places along the way |
 | `stats.go`, `geo.go` | Readers' counters: people's visits, countries and readers vs machines, without cookies or timers (`/addons/readers/`) |
 | `newsletter.go` | Newsletter page, issues (`/newsletter/<n>/`, Spanish `/newsletter/<n>/es/`), kiosk covers |
 | `search.go` | Site-wide search (`/search/`) |

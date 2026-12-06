@@ -70,6 +70,7 @@ type library struct {
 	Media string // covers/ + thumbs/
 	Vinyl *vinylCrate
 	Films *filmShelf
+	Runs  *runShelf
 }
 
 var libShelves = []struct{ ID, Label string }{
@@ -141,6 +142,11 @@ func loadLibrary(dir string, posts []addonPost, texts map[string]string) (*libra
 		log.Printf("films: %v", err)
 	}
 	lib.Films = fs
+	rs, err := loadRuns(runsDir)
+	if err != nil {
+		return nil, fmt.Errorf("runs: %w", err)
+	}
+	lib.Runs = rs
 	raw, err := os.ReadFile(filepath.Join(dir, "books.json"))
 	if os.IsNotExist(err) {
 		return lib, nil
@@ -915,6 +921,9 @@ func buildArchivesData(lib *library) map[string]any {
 	for k, v := range filmsCard(lib) {
 		data[k] = v
 	}
+	for k, v := range runsCard(lib) {
+		data[k] = v
+	}
 	return data
 }
 
@@ -933,6 +942,8 @@ func registerLibrary(mux *http.ServeMux, render func(http.ResponseWriter, string
 			serveVinyl(w, r, lib, render, notFound)
 		case strings.HasPrefix(path, "/archives/films/"):
 			serveFilms(w, r, lib, render, notFound)
+		case strings.HasPrefix(path, "/archives/runs/"):
+			serveRuns(w, r, lib, render, notFound)
 		case strings.HasPrefix(path, "/archives/library/covers/"):
 			serveCover(w, r, lib, strings.TrimPrefix(path, "/archives/library/covers/"))
 		case strings.HasPrefix(path, "/archives/library/"):
@@ -1000,6 +1011,16 @@ func writeLibraryPages(engine *htmlc.Engine, distDir string, lib *library) error
 			comp string
 			data map[string]any
 		}{"FilmPage", buildFilmData(lib, f)}
+	}
+	pages["archives/runs"] = struct {
+		comp string
+		data map[string]any
+	}{"RunsPage", buildRunsData(lib)}
+	for _, x := range lib.runShelf().Runs {
+		pages["archives/runs/"+x.Slug] = struct {
+			comp string
+			data map[string]any
+		}{"RunPage", buildRunData(lib, x)}
 	}
 	for dir, pg := range pages {
 		html, err := engine.RenderPageString(pg.comp, pg.data)

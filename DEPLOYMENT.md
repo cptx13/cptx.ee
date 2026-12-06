@@ -246,6 +246,29 @@ the poster; the film page then says "photo of our copy".
    downloads every poster again (keys in `keep_poster` in `films-cache.json` are kept).
 3. Commit `films.csv`, `films.json` and `urls.txt` (new film pages); branch → check → main.
 
+## Runs (`/archives/runs/`)
+
+Each loop is `data/runs/<slug>.json`, made by `scripts/runs-import.py` from an OpenTracks
+export (KMZ, KML or GPX). The raw recording never goes into git: keep it in
+`~/cptx-data/runs/tracks/` (VM) or on Carlos's computer.
+
+```
+pip install --break-system-packages shapely      # once
+python3 scripts/runs-import.py ~/cptx-data/runs/tracks/<file>.kmz --slug <slug> --title "<Title>"
+```
+
+- The loop is closed (last point joined to the first), simplified to ~3 m and smoothed; times,
+  speed and heart rate are never read. The distance is the recorded one.
+- Streets, parks, water, sea and rail come from OpenStreetMap (Overpass API), fetched once and
+  stored as SVG paths, so the site never calls OpenStreetMap. Credit: "map data ©
+  OpenStreetMap contributors" on every runs page.
+- Highlights are suggested from named OSM places with a Wikipedia article within 80 m of the
+  loop, skipping anything inside the private zones in `~/cptx-data/runs/private.txt`
+  (`lat,lon,metres` per line; never in git). Titles, `order`, notes and the highlight list are
+  edited by hand in the JSON; a re-import keeps them and only redraws the map.
+- New run: add `/archives/runs/<slug>/` to `urls.txt`. `--save-features FILE` keeps the fetched
+  map data; `--features FILE` rebuilds offline from it.
+
 ## Go version
 
 The Go toolchain is pinned in `mise.toml` (currently `1.27.4`); `go.mod` only sets

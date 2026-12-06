@@ -1,8 +1,8 @@
 <template>
-<AppLayout :pageTitle="'archives | cptx'" :description="'Things we keep: the books I wrote, and the books, records and films Merzeede and I own. CDs are next.'" :canonicalURL="'https://cptx.ee/archives/'" :lang="'en'" :ogType="'website'">
+<AppLayout :pageTitle="'archives | cptx'" :description="'Things we keep: the books I wrote, the books, records and films Merzeede and I own, and the loops I run. CDs are next.'" :canonicalURL="'https://cptx.ee/archives/'" :lang="'en'" :ogType="'website'">
   <div class="list-container addons archives">
     <h1 class="addons-title">archives</h1>
-    <p class="addons-intro">Things we keep: the books I wrote, and the books, records and films Merzeede and I own. CDs are next.</p>
+    <p class="addons-intro">Things we keep: the books I wrote, the books, records and films Merzeede and I own, and the loops I run. CDs are next.</p>
 
     <a v-if="hasMine" class="addon-card ar-card ic-card" href="/archives/written-by-me/">
       <LineIcon :name="'pen'"></LineIcon>
@@ -52,6 +52,15 @@
             <img v-if="f.HasCover" class="fm-thumb" :src="f.Thumb" alt="" width="43" height="64" loading="lazy">
             <span v-else class="ar-cover-gen fm-mini" :style="f.GenStyle"></span>
           </span>
+        </span>
+      </span>
+    </a>
+    <a v-if="hasRuns" class="addon-card ar-card ic-card" href="/archives/runs/">
+      <LineIcon :name="'route'"></LineIcon>
+      <span class="ic-text">
+        <span class="addon-card-title">runs → <span class="ar-count">{{ runsCount }}</span></span>
+        <span class="ar-covers ar-runs" aria-hidden="true">
+          <span v-for="r in runsStrip" class="ar-cover" v-html="r.Shape"></span>
         </span>
       </span>
     </a>
