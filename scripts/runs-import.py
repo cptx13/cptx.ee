@@ -15,6 +15,8 @@ What it does, in order:
    OpenStreetMap (Overpass API) once, clips them to the frame, and stores them as
    ready-made SVG paths. The site never asks OpenStreetMap anything; readers'
    browsers load nothing from another site.
+   --km sets the distance by hand when the recording missed part of the run
+   (the map still shows only what was recorded).
 4. Suggests highlights: named places with a Wikipedia article within 80 m of the
    loop, outside the private zones in ~/cptx-data/runs/private.txt (one
    `lat,lon,metres` per line, never in git). Carlos edits titles, notes and the
@@ -282,6 +284,7 @@ def main():
     ap.add_argument("track")
     ap.add_argument("--slug", required=True)
     ap.add_argument("--title")
+    ap.add_argument("--km", type=float, help="the real distance, when the recording missed part of the run (kept on re-import)")
     ap.add_argument("--features", help="saved features (JSON) instead of Overpass")
     ap.add_argument("--save-features", help="write the fetched features + places here (JSON)")
     a = ap.parse_args()
@@ -303,6 +306,10 @@ def main():
     data = build(track, feats, places, old)
     if a.title:
         data["title"] = a.title
+    if a.km:
+        data["km"], data["km_manual"] = round(a.km, 1), True
+    elif old and old.get("km_manual"):
+        data["km"], data["km_manual"] = old["km"], True
     if not data["title"]:
         sys.exit("give the run a --title the first time")
     os.makedirs(OUT, exist_ok=True)

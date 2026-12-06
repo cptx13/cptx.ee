@@ -41,6 +41,7 @@ type run struct {
 	Place      string              `json:"place"`
 	Order      int                 `json:"order"`
 	Km         float64             `json:"km"`
+	KmManual   bool                `json:"km_manual"` // set by hand: the recording missed part of the run
 	Width      int                 `json:"width"`
 	Height     int                 `json:"height"`
 	Layers     map[string][]string `json:"layers"`

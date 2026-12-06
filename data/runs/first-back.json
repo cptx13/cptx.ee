@@ -2,7 +2,7 @@
  "title": "The first one back",
  "place": "Tallinn",
  "order": 3,
- "km": 3.2,
+ "km": 5.0,
  "width": 900,
  "height": 675,
  "layers": {
@@ -145,5 +145,6 @@
    "x": 668.4,
    "y": 350.9
   }
- ]
+ ],
+ "km_manual": true
 }
