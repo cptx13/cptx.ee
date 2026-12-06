@@ -1413,8 +1413,8 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .rn-card { display: flex; flex-direction: column; gap: .35em; text-decoration: none; color: inherit; }
 .rn-shape-box { display: block; }
 .rn-shape { display: block; width: 100%; height: auto; }
-.rn-shape path { fill: none; stroke: var(--content-primary); stroke-width: 2.2; stroke-linejoin: round; transition: stroke .15s; }
-.rn-card:hover .rn-shape path, .rn-card:focus-visible .rn-shape path { stroke: var(--pk-accent); }
+.rn-shape path { fill: none; stroke: var(--pk-accent); stroke-width: 2.4; stroke-linejoin: round; transition: stroke .15s; }
+.rn-card:hover .rn-shape path, .rn-card:focus-visible .rn-shape path { stroke: var(--content-primary); }
 .rn-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 .rn-card:hover .rn-title { text-decoration-color: currentColor; }
 .rn-km { color: var(--content-secondary); font-size: .85em; }
