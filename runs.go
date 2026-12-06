@@ -147,7 +147,7 @@ func (r *run) drawMap() string {
 	}
 	fmt.Fprintf(&b, `<path class="m-route" d="%s"/>`, r.Route)
 	for i, h := range r.Highlights {
-		fmt.Fprintf(&b, `<g class="m-stop"><circle cx="%.1f" cy="%.1f" r="11"/><text x="%.1f" y="%.1f">%d</text></g>`, h.X, h.Y, h.X, h.Y+4, i+1)
+		fmt.Fprintf(&b, `<g class="m-stop"><circle cx="%.1f" cy="%.1f" r="14"/><text x="%.1f" y="%.1f">%d</text></g>`, h.X, h.Y, h.X, h.Y+5, i+1)
 	}
 	b.WriteString(`</svg>`)
 	return b.String()
@@ -243,7 +243,7 @@ func runsCard(lib *library) map[string]any {
 	s := lib.runShelf()
 	var strip []any
 	for i, r := range s.Runs {
-		if i == 8 {
+		if i == 6 {
 			break
 		}
 		strip = append(strip, r.item())

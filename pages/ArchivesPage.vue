@@ -59,7 +59,7 @@
       <LineIcon :name="'route'"></LineIcon>
       <span class="ic-text">
         <span class="addon-card-title">runs → <span class="ar-count">{{ runsCount }}</span></span>
-        <span class="ar-covers ar-runs" aria-hidden="true">
+        <span class="ar-covers ar-square ar-runs" aria-hidden="true">
           <span v-for="r in runsStrip" class="ar-cover" v-html="r.Shape"></span>
         </span>
       </span>
