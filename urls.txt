@@ -599,6 +599,7 @@
 /croquis/202611171/
 /croquis/202611291/
 /croquis/202611301/
+/croquis/202612051/
 /legaldocs/
 /legaldocs/cookies/
 /legaldocs/how-it-works/
@@ -657,6 +658,7 @@
 /posts/croquis/aves-e-infusiones/
 /posts/croquis/aviones/
 /posts/croquis/añoranza-en-raya/
+/posts/croquis/born-to-run/
 /posts/croquis/borrador/
 /posts/croquis/breve-queja/
 /posts/croquis/brevedad/
