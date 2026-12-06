@@ -4,7 +4,9 @@
     <p class="addons-crumb"><a href="/archives/">archives</a> / <a href="/archives/runs/">runs</a> / {{ title }}</p>
     <h1 class="addons-title">{{ title }}</h1>
     <p class="hm-stats">{{ km }} km · loop · {{ place }}</p>
+    <p v-if="hasNote" class="rn-disclaimer">{{ note }}</p>
     <figure class="rn-map" v-html="map"></figure>
+    <p v-if="hasMissed" class="rn-credit"><span class="rn-key-missed" aria-hidden="true"></span> dashed: a guess at what the recording missed, not counted in the distance</p>
     <p class="rn-credit">map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="/archives/runs/">how these maps are made</a></p>
 
     <div v-if="hasStops">

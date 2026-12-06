@@ -1407,8 +1407,8 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .sr-snippet mark { background: color-mix(in srgb, #ffb703 45%, transparent); color: var(--content-primary); border-radius: 2px; padding: 0 .1em; }
 
 /* === Runs (/archives/runs/) === */
-:root { --map-sea: #d5e4ee; --map-park: #dcead2; --map-sand: #efe5c8; --map-main: #cfcfcf; --map-street: #e0e0e0; --map-label: #757575; }
-.dark { --map-sea: #15232e; --map-park: #172417; --map-sand: #2a251a; --map-main: #3d3d3d; --map-street: #2c2c2c; --map-label: #8c8c8c; }
+:root { --map-sea: #d5e4ee; --map-park: #dcead2; --map-sand: #efe5c8; --map-main: #cfcfcf; --map-street: #e0e0e0; --map-label: #757575; --map-missed: #2f6fb0; }
+.dark { --map-sea: #15232e; --map-park: #172417; --map-sand: #2a251a; --map-main: #3d3d3d; --map-street: #2c2c2c; --map-label: #8c8c8c; --map-missed: #7fb2e5; }
 .rn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.6em 1.2em; margin: 1.4em 0 .5em; }
 .rn-card { display: flex; flex-direction: column; gap: .35em; text-decoration: none; color: inherit; }
 .rn-shape-box { display: block; }
@@ -1434,6 +1434,9 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .m-path path { stroke: var(--map-street); stroke-width: 1; stroke-dasharray: 3 3; }
 .m-rail path { stroke: var(--map-street); stroke-width: 1; stroke-dasharray: 6 4; }
 .m-label { font: 700 14px var(--font-mono); letter-spacing: 2px; text-transform: uppercase; fill: var(--map-label); text-anchor: middle; paint-order: stroke; stroke: var(--background); stroke-width: 3px; stroke-opacity: .7; }
+.m-missed { fill: none; stroke: var(--map-missed); stroke-width: 4; stroke-dasharray: 2 8; stroke-linecap: round; }
+.rn-disclaimer { margin: .2em 0 0; padding: .6em .8em; border-left: 0; border: 1px solid var(--code-border); border-radius: 6px; background: var(--code-background); color: var(--content-secondary); font-size: .85em; line-height: 1.5; }
+.rn-key-missed { display: inline-block; width: 2.2em; height: 0; border-top: 3px dotted var(--map-missed); vertical-align: middle; margin-right: .3em; }
 .m-route { fill: none; stroke: var(--pk-accent); stroke-width: 4.5; stroke-linejoin: round; }
 .m-stop circle { fill: var(--background); stroke: var(--content-primary); stroke-width: 2; }
 .m-stop text { font: 700 15px var(--font-mono); text-anchor: middle; fill: var(--content-primary); }

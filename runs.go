@@ -41,7 +41,8 @@ type run struct {
 	Place      string              `json:"place"`
 	Order      int                 `json:"order"`
 	Km         float64             `json:"km"`
-	KmManual   bool                `json:"km_manual"` // set by hand: the recording missed part of the run
+	Note       string              `json:"note"`   // a line under the distance (e.g. the recording stopped)
+	Missed     string              `json:"missed"` // a guessed stretch the recording missed, drawn dashed
 	Width      int                 `json:"width"`
 	Height     int                 `json:"height"`
 	Layers     map[string][]string `json:"layers"`
@@ -88,7 +89,7 @@ func loadRuns(dir string) (*runShelf, error) {
 		if r.Title == "" || r.Width <= 0 || r.Height <= 0 || r.Route == "" {
 			return s, fmt.Errorf("%s: needs title, width, height and route", f)
 		}
-		paths := append([]string{r.Route, r.Shape}, func() []string {
+		paths := append([]string{r.Route, r.Shape, r.Missed}, func() []string {
 			var all []string
 			for _, l := range r.Layers {
 				all = append(all, l...)
@@ -145,6 +146,9 @@ func (r *run) drawMap() string {
 	}
 	for _, l := range r.Labels {
 		fmt.Fprintf(&b, `<text class="m-label" x="%.0f" y="%.0f">%s</text>`, l.X, l.Y, html.EscapeString(l.Name))
+	}
+	if r.Missed != "" {
+		fmt.Fprintf(&b, `<path class="m-missed" d="%s"/>`, r.Missed)
 	}
 	fmt.Fprintf(&b, `<path class="m-route" d="%s"/>`, r.Route)
 	for i, h := range r.Highlights {
@@ -229,6 +233,9 @@ func buildRunData(lib *library, r *run) map[string]any {
 		"slug":        r.Slug,
 		"km":          r.km(),
 		"place":       r.placeName(),
+		"note":        r.Note,
+		"hasNote":     r.Note != "",
+		"hasMissed":   r.Missed != "",
 		"map":         r.mapSVG,
 		"stops":       stops,
 		"hasStops":    len(stops) > 0,

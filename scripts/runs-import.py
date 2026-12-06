@@ -15,8 +15,8 @@ What it does, in order:
    OpenStreetMap (Overpass API) once, clips them to the frame, and stores them as
    ready-made SVG paths. The site never asks OpenStreetMap anything; readers'
    browsers load nothing from another site.
-   --km sets the distance by hand when the recording missed part of the run
-   (the map still shows only what was recorded).
+   --missed draws a guess at a stretch the recording missed (dashed, in another
+   colour, never counted in the distance); --note explains it on the page.
 4. Suggests highlights: named places with a Wikipedia article within 80 m of the
    loop, outside the private zones in ~/cptx-data/runs/private.txt (one
    `lat,lon,metres` per line, never in git). Carlos edits titles, notes and the
@@ -192,14 +192,15 @@ def pathd(ps, close=False):
     return "M" + " L".join("%.1f,%.1f" % p for p in ps) + (" Z" if close else "")
 
 
-def build(track, feats, places, old):
+def build(track, feats, places, old, missed_ll=None):
     P = Proj(track)
     raw = [P.xy(*p) for p in track]
     km = sum(math.dist(raw[i], raw[i + 1]) for i in range(len(raw) - 1)) / 1000
     loop = list(LineString(raw).simplify(3.0).coords)
     if math.dist(loop[0], loop[-1]) < 1:
         loop = loop[:-1]
-    xs, ys = [p[0] for p in loop], [p[1] for p in loop]
+    missed = [P.xy(la, lo) for la, lo in (missed_ll or [])]
+    xs, ys = [p[0] for p in loop + missed], [p[1] for p in loop + missed]
     x0, x1, y0, y1 = min(xs) - PAD_M, max(xs) + PAD_M, min(ys) - PAD_M, max(ys) + PAD_M
     w, h = x1 - x0, y1 - y0
     if w / h < 4 / 3:
@@ -239,6 +240,7 @@ def build(track, feats, places, old):
                 layers[names[k]].append(pathd([f(p) for p in q.coords]))
     sm = chaikin(loop)
     route = pathd([f(p) for p in sm], True)
+    xs, ys = [p[0] for p in loop], [p[1] for p in loop]
     # the loop alone, fitted into a 160 × 160 box, for the index
     sc = 140 / max(max(xs) - min(xs), max(ys) - min(ys))
     ox, oy = (160 - (max(xs) - min(xs)) * sc) / 2, (160 - (max(ys) - min(ys)) * sc) / 2
@@ -276,6 +278,9 @@ def build(track, feats, places, old):
         "layers": layers, "route": route, "shape": shape,
         "labels": old.get("labels", labels) if old else labels,
         "highlights": hl,
+        "note": old.get("note", "") if old else "",
+        "missed_ll": missed_ll or [],
+        "missed": pathd([f(p) for p in missed]) if len(missed) > 1 else "",
     }
 
 
@@ -284,7 +289,8 @@ def main():
     ap.add_argument("track")
     ap.add_argument("--slug", required=True)
     ap.add_argument("--title")
-    ap.add_argument("--km", type=float, help="the real distance, when the recording missed part of the run (kept on re-import)")
+    ap.add_argument("--missed", help='a guess at a stretch the recording missed: "lat,lon;lat,lon;…" (kept on re-import)')
+    ap.add_argument("--note", help="a line shown under the distance, e.g. why part of the run is missing (kept on re-import)")
     ap.add_argument("--features", help="saved features (JSON) instead of Overpass")
     ap.add_argument("--save-features", help="write the fetched features + places here (JSON)")
     a = ap.parse_args()
@@ -303,13 +309,12 @@ def main():
         feats, places = fetch_features(s, w, n, e), fetch_places(s, w, n, e)
         if a.save_features:
             json.dump({"features": feats, "places": places}, open(a.save_features, "w"))
-    data = build(track, feats, places, old)
+    missed_ll = [tuple(map(float, x.split(","))) for x in a.missed.split(";")] if a.missed else (old or {}).get("missed_ll") or []
+    data = build(track, feats, places, old, missed_ll)
     if a.title:
         data["title"] = a.title
-    if a.km:
-        data["km"], data["km_manual"] = round(a.km, 1), True
-    elif old and old.get("km_manual"):
-        data["km"], data["km_manual"] = old["km"], True
+    if a.note:
+        data["note"] = a.note
     if not data["title"]:
         sys.exit("give the run a --title the first time")
     os.makedirs(OUT, exist_ok=True)
