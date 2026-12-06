@@ -618,6 +618,8 @@
 /newsletter/2/es/
 /newsletter/3/
 /newsletter/3/es/
+/newsletter/4/
+/newsletter/4/es/
 /newsletter/kiosk/
 /newsletter/thanks/
 /newsletter/welcome/
