@@ -247,8 +247,13 @@ func main() {
 	geo := &geoKeeper{path: geoFile}
 	if geoFile != "" {
 		geo.load()
+		// AD-13: cloud networks, so hellos from data centres don't count as people.
+		cloudNets = &geoKeeper{path: filepath.Join(filepath.Dir(geoFile), "dbip-asn-lite.csv.gz"),
+			list: "dbip-asn-lite", parse: parseCloudASN}
+		cloudNets.load()
 		if statsDir != "" {
 			go geo.refreshLoop()
+			go cloudNets.refreshLoop()
 		}
 	}
 	siteStats = newStatsStore(statsDir, geo)

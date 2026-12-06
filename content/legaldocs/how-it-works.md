@@ -30,7 +30,7 @@ Only files from cptx.ee: the page, one stylesheet, one font in two or four style
 - **The films** use film details (director, runtime, country) and posters from the [Open Movie Database](https://www.omdbapi.com) (OMDb), or photos of our own copies, fetched once by the server. The IMDb, Letterboxd, YouTube and JustWatch links are plain links: nothing loads from those sites until you click one.
 - **The latest posts on [reads](/addons/reads/?view=latest)** are collected by the server from the cheatsheet blogs' public RSS feeds a few times a day; your browser never contacts those blogs until you click a link.
 - **City lights** finds place names in the posts themselves.
-- **Readers' countries** come from [DB-IP](https://db-ip.com)'s free country list (CC BY 4.0), a file the server downloads once a month and checks locally.
+- **Readers' countries** come from [DB-IP](https://db-ip.com)'s free country list (CC BY 4.0), a file the server downloads once a month and checks locally. Its free network list (same licence, same way) tells the server which visits come from cloud servers, which are left out of the people count.
 
 ## Feeds and archives
 

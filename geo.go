@@ -64,6 +64,18 @@ func (g *geoDB) lookup(addr netip.Addr) string {
 // parseGeoCSV reads "first,last,cc" lines (gzip or plain). Adjacent ranges with
 // the same country are merged to keep memory small.
 func parseGeoCSV(r io.Reader) (*geoDB, error) {
+	return parseRanges(r, func(f string) string {
+		cc := strings.ToUpper(strings.Trim(f, `" `))
+		if len(cc) != 2 {
+			return ""
+		}
+		return cc
+	})
+}
+
+// parseRanges reads "first,last,value,…" lines; code turns the third field
+// into the code kept for the range ("" = skip the line).
+func parseRanges(r io.Reader, code3 func(string) string) (*geoDB, error) {
 	g := &geoDB{}
 	idx := map[string]uint16{}
 	code := func(cc string) uint16 {
@@ -83,8 +95,8 @@ func parseGeoCSV(r io.Reader) (*geoDB, error) {
 		}
 		lo, err1 := netip.ParseAddr(strings.Trim(f[0], `"`))
 		hi, err2 := netip.ParseAddr(strings.Trim(f[1], `"`))
-		cc := strings.ToUpper(strings.Trim(f[2], `" `))
-		if err1 != nil || err2 != nil || len(cc) != 2 {
+		cc := code3(f[2])
+		if err1 != nil || err2 != nil || cc == "" {
 			continue
 		}
 		c := code(cc)
@@ -111,7 +123,9 @@ func parseGeoCSV(r io.Reader) (*geoDB, error) {
 	return g, nil
 }
 
-func loadGeoFile(path string) (*geoDB, error) {
+func loadGeoFile(path string) (*geoDB, error) { return loadRangesFile(path, parseGeoCSV) }
+
+func loadRangesFile(path string, parse func(io.Reader) (*geoDB, error)) (*geoDB, error) {
 	f, err := os.Open(path)
 	if err != nil {
 		return nil, err
@@ -126,7 +140,7 @@ func loadGeoFile(path string) (*geoDB, error) {
 		defer gz.Close()
 		r = gz
 	}
-	return parseGeoCSV(r)
+	return parse(r)
 }
 
 // geoKeeper holds the current database and refreshes it monthly.
@@ -134,6 +148,10 @@ type geoKeeper struct {
 	mu   sync.RWMutex
 	db   *geoDB
 	path string
+	// list is DB-IP's file name before the month ("dbip-country-lite" when
+	// empty); parse reads it (parseGeoCSV when nil).
+	list  string
+	parse func(io.Reader) (*geoDB, error)
 }
 
 func (k *geoKeeper) lookup(addr netip.Addr) string {
@@ -142,8 +160,15 @@ func (k *geoKeeper) lookup(addr netip.Addr) string {
 	return k.db.lookup(addr)
 }
 
+func (k *geoKeeper) parser() func(io.Reader) (*geoDB, error) {
+	if k.parse != nil {
+		return k.parse
+	}
+	return parseGeoCSV
+}
+
 func (k *geoKeeper) load() {
-	db, err := loadGeoFile(k.path)
+	db, err := loadRangesFile(k.path, k.parser())
 	if err != nil {
 		if !os.IsNotExist(err) {
 			log.Printf("geo: %v", err)
@@ -153,7 +178,7 @@ func (k *geoKeeper) load() {
 	k.mu.Lock()
 	k.db = db
 	k.mu.Unlock()
-	log.Printf("geo: %d IPv4 + %d IPv6 ranges", len(db.v4), len(db.v6))
+	log.Printf("geo: %s: %d IPv4 + %d IPv6 ranges", filepath.Base(k.path), len(db.v4), len(db.v6))
 }
 
 // refreshLoop downloads this month's file when the copy on disk is missing or
@@ -175,7 +200,11 @@ func (k *geoKeeper) download() error {
 	now := time.Now().UTC()
 	var lastErr error
 	for _, t := range []time.Time{now, now.AddDate(0, -1, 0)} {
-		url := "https://download.db-ip.com/free/dbip-country-lite-" + t.Format("2006-01") + ".csv.gz"
+		list := k.list
+		if list == "" {
+			list = "dbip-country-lite"
+		}
+		url := "https://download.db-ip.com/free/" + list + "-" + t.Format("2006-01") + ".csv.gz"
 		client := &http.Client{Timeout: 2 * time.Minute}
 		resp, err := client.Get(url)
 		if err != nil {
@@ -203,7 +232,7 @@ func (k *geoKeeper) download() error {
 		if err != nil {
 			return err
 		}
-		if _, err := loadGeoFile(tmp); err != nil { // only swap in a file that parses
+		if _, err := loadRangesFile(tmp, k.parser()); err != nil { // only swap in a file that parses
 			os.Remove(tmp)
 			return fmt.Errorf("downloaded file: %w", err)
 		}

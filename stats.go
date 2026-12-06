@@ -346,13 +346,14 @@ func withStats(next http.Handler) http.Handler {
 }
 
 // helloHandler takes the beacon from /js/hello.js: the body is the page's path.
+// Hellos from cloud networks (cloudnets.go) are programs: not counted.
 func helloHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		w.Header().Set("Allow", "POST")
 		http.Error(w, "POST only", http.StatusMethodNotAllowed)
 		return
 	}
-	if siteStats != nil && !isBot(r) {
+	if siteStats != nil && !isBot(r) && !fromCloud(clientIP(r)) {
 		b, _ := io.ReadAll(io.LimitReader(r.Body, 300))
 		siteStats.countHello(strings.TrimSpace(string(b)), clientIP(r), r.UserAgent(), time.Now())
 	}

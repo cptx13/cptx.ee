@@ -150,3 +150,26 @@ func TestPageLabel(t *testing.T) {
 		}
 	}
 }
+
+// AD-13: only the listed cloud networks are kept; hellos from them don't count.
+func TestCloudNets(t *testing.T) {
+	g, err := parseCloudASN(strings.NewReader("1.0.0.0,1.0.0.255,13335,\"Cloudflare, Inc.\"\n47.74.0.0,47.87.255.255,45102,\"Alibaba (US) Technology Co., Ltd.\"\n81.0.0.0,81.0.0.255,3249,Telia Eesti\n2400:3200::,2400:3200:ffff:ffff:ffff:ffff:ffff:ffff,37963,Hangzhou Alibaba\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(g.v4) != 1 || len(g.v6) != 1 {
+		t.Fatalf("kept %d IPv4 + %d IPv6 ranges, want 1 + 1", len(g.v4), len(g.v6))
+	}
+	old := cloudNets
+	defer func() { cloudNets = old }()
+	cloudNets = &geoKeeper{db: g}
+	for ip, want := range map[string]bool{"47.80.1.2": true, "2400:3200::1": true, "1.0.0.1": false, "81.0.0.9": false, "nonsense": false} {
+		if got := fromCloud(ip); got != want {
+			t.Errorf("fromCloud(%s) = %v want %v", ip, got, want)
+		}
+	}
+	cloudNets = nil
+	if fromCloud("47.80.1.2") {
+		t.Error("no list loaded should filter nothing")
+	}
+}

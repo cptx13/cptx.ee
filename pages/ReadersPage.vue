@@ -4,7 +4,7 @@
     <p class="addons-crumb"><a href="/addons/">addons</a> / readers</p>
     <h1 class="addons-title">readers</h1>
     <p class="hm-stats">{{ visits }} visits · {{ visitors }} visitors · {{ countryCount }} countries<span v-if="hasSince"> · since {{ since }}</span></p>
-    <p class="addons-intro">Counted on this server, without cookies or trackers, and only for people: a page counts once someone scrolls, taps, clicks or types on it, so scrapers that just copy pages are left out. Nothing measures how long anyone stays. A visit is a page opened by a person (once a day per page), and a visit to a post is a read: that's the "read N times" under each post. Visitors are counted per day, so someone who comes back tomorrow counts again. <a href="/legaldocs/privacy/#counting-readers">How it works →</a></p>
+    <p class="addons-intro">Counted on this server, without cookies or trackers, and only for people: a page counts once someone turns the mouse wheel, taps, clicks or types on it, so scrapers that just copy pages are left out, and so are visits from cloud servers. Nothing measures how long anyone stays. A visit is a page opened by a person (once a day per page), and a visit to a post is a read: that's the "read N times" under each post. Visitors are counted per day, so someone who comes back tomorrow counts again. <a href="/legaldocs/privacy/#counting-readers">How it works →</a></p>
 
     <div v-if="hasMachines">
       <h2 class="addons-sub">readers vs machines</h2>
@@ -13,7 +13,7 @@
         <p class="wd-bar rd-machines"><span class="wd-bar-year rd-who">machines</span><span class="wd-bar-track"><span class="wd-bar-fill" :style="machineWidth"></span></span><span class="wd-bar-n rd-n">{{ machineHits }}</span></p>
       </div>
       <p class="hm-legend">page loads since {{ since }} · {{ machinePct }}% by scrapers and bots dressed as browsers ({{ machineVisitors }} of them)</p>
-      <p class="addons-intro">Every page load reaches the server, but only people are counted above. The rest are programs copying pages, mostly from data centres and rented home connections around the world. They never scroll, tap or wait, so they never say hello. A few real readers land here too: anyone without JavaScript, or who left within seconds.</p>
+      <p class="addons-intro">Every page load reaches the server, but only people are counted above. The rest are programs copying pages, mostly from data centres and rented home connections around the world. They never tap or type, and the few that fake it from data centres are left out too. A few real readers land here too: anyone without JavaScript, or who left within seconds.</p>
     </div>
 
     <h2 class="addons-sub">by month</h2>
@@ -45,7 +45,7 @@
     </div>
     <p v-else class="addons-intro">No visits counted yet.</p>
 
-    <p class="addon-credit">Countries: <a href="https://db-ip.com">IP Geolocation by DB-IP</a> (CC BY 4.0). Each country's light sits at the middle of its cities in GeoNames. Bots, link previews and scrapers are not counted.</p>
+    <p class="addon-credit">Countries: <a href="https://db-ip.com">IP Geolocation by DB-IP</a> (CC BY 4.0), which also names the cloud networks left out. Each country's light sits at the middle of its cities in GeoNames. Bots, link previews and scrapers are not counted.</p>
   </div>
 </AppLayout>
 </template>
