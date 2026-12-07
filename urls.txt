@@ -418,6 +418,7 @@
 /archives/runs/fish-market/
 /archives/runs/harbours/
 /archives/runs/kalma/
+/archives/runs/old-town/
 /archives/runs/telliskivi/
 /archives/vinyl/
 /archives/vinyl/abba-best-of/

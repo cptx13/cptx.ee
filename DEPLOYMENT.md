@@ -266,6 +266,11 @@ python3 scripts/runs-import.py ~/cptx-data/runs/tracks/<file>.kmz --slug <slug> 
   loop, skipping anything inside the private zones in `~/cptx-data/runs/private.txt`
   (`lat,lon,metres` per line; never in git). Titles, `order`, notes and the highlight list are
   edited by hand in the JSON; a re-import keeps them and only redraws the map.
+- Every loop is stored as `loop` (simplified lat/lon) starting at the point farthest from where
+  the recording began, never at the start itself.
+- After every new loop, redraw the whole map: `python3 scripts/runs-map.py` writes
+  `data/runs-map.json` (base map, the street stretches within 15 m of any loop, the loops,
+  km of streets covered). Guessed `missed` stretches never count.
 - New run: add `/archives/runs/<slug>/` to `urls.txt`. `--save-features FILE` keeps the fetched
   map data; `--features FILE` rebuilds offline from it.
 

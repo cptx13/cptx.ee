@@ -57,6 +57,72 @@ type run struct {
 type runShelf struct {
 	Runs   []*run
 	BySlug map[string]*run
+	Whole  *runsMap // every street covered so far (data/runs-map.json); nil until made
+}
+
+// runsMap is data/runs-map.json, made by scripts/runs-map.py from every loop.
+type runsMap struct {
+	Width    int                 `json:"width"`
+	Height   int                 `json:"height"`
+	Layers   map[string][]string `json:"layers"`
+	Covered  []string            `json:"covered"`
+	Trails   []string            `json:"trails"`
+	Labels   []runLabel          `json:"labels"`
+	Loops    int                 `json:"loops"`
+	StreetKm float64             `json:"street_km"`
+	svg      string
+}
+
+const runsMapFile = "data/runs-map.json"
+
+func loadRunsMap(path string) (*runsMap, error) {
+	raw, err := os.ReadFile(path)
+	if os.IsNotExist(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	m := &runsMap{}
+	if err := json.Unmarshal(raw, m); err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	all := append(append([]string{}, m.Covered...), m.Trails...)
+	for _, l := range m.Layers {
+		all = append(all, l...)
+	}
+	for _, p := range all {
+		if !runPathRe.MatchString(p) {
+			return nil, fmt.Errorf("%s: a path holds something other than numbers", path)
+		}
+	}
+	var b strings.Builder
+	fmt.Fprintf(&b, `<svg class="run-map" viewBox="0 0 %d %d" role="img" aria-label="%s">`, m.Width, m.Height,
+		html.EscapeString(fmt.Sprintf("Every street covered by %s, %.1f km of streets, on a map of Tallinn", runCountLabel(m.Loops), m.StreetKm)))
+	for _, k := range runLayerOrder {
+		if len(m.Layers[k]) == 0 {
+			continue
+		}
+		fmt.Fprintf(&b, `<g class="m-%s">`, k)
+		for _, d := range m.Layers[k] {
+			fmt.Fprintf(&b, `<path d="%s"/>`, d)
+		}
+		b.WriteString(`</g>`)
+	}
+	for _, l := range m.Labels {
+		fmt.Fprintf(&b, `<text class="m-label" x="%.0f" y="%.0f">%s</text>`, l.X, l.Y, html.EscapeString(l.Name))
+	}
+	b.WriteString(`<g class="m-trail">`)
+	for _, d := range m.Trails {
+		fmt.Fprintf(&b, `<path d="%s"/>`, d)
+	}
+	b.WriteString(`</g><g class="m-covered">`)
+	for _, d := range m.Covered {
+		fmt.Fprintf(&b, `<path d="%s"/>`, d)
+	}
+	b.WriteString(`</g></svg>`)
+	m.svg = b.String()
+	return m, nil
 }
 
 // layers are drawn bottom to top
@@ -109,6 +175,9 @@ func loadRuns(dir string) (*runShelf, error) {
 		r.mapSVG, r.shapeSVG = r.drawMap(), r.drawShape()
 		s.Runs = append(s.Runs, r)
 		s.BySlug[r.Slug] = r
+	}
+	if s.Whole, err = loadRunsMap(filepath.Join(filepath.Dir(dir), filepath.Base(runsMapFile))); err != nil {
+		return s, err
 	}
 	sort.SliceStable(s.Runs, func(i, j int) bool {
 		if s.Runs[i].Order != s.Runs[j].Order {
@@ -181,6 +250,13 @@ func (s *runShelf) totalKm() float64 {
 	return t
 }
 
+func wholeSVG(s *runShelf) string {
+	if s.Whole == nil {
+		return ""
+	}
+	return s.Whole.svg
+}
+
 func runCountLabel(n int) string {
 	if n == 1 {
 		return "1 loop"
@@ -200,6 +276,14 @@ func buildRunsData(lib *library) map[string]any {
 		"runs":      items,
 		"empty":     len(items) == 0,
 		"stats":     fmt.Sprintf("%s · %.1f km", runCountLabel(len(s.Runs)), s.totalKm()),
+		"hasWhole":  s.Whole != nil,
+		"whole":     wholeSVG(s),
+		"wholeStats": func() string {
+			if s.Whole == nil {
+				return ""
+			}
+			return fmt.Sprintf("%.1f km of streets run so far", s.Whole.StreetKm)
+		}(),
 	}
 }
 

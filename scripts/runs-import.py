@@ -9,7 +9,8 @@ keep it in ~/cptx-data/runs/tracks/. Needs shapely (pip install shapely).
 What it does, in order:
 1. Reads every point of the track and measures the distance.
 2. Draws the run as a loop: the last point joins the first, so the page shows a
-   closed circuit with no start, no finish and no times. Points are simplified
+   closed circuit with no start, no finish and no times. Every stored path begins
+   at the point farthest from where the recording began. Points are simplified
    (about 3 m) and smoothed; timestamps, speed and heart rate are never read.
 3. Fetches the streets, parks, water, sea and rail around the loop from
    OpenStreetMap (Overpass API) once, clips them to the frame, and stores them as
@@ -199,6 +200,10 @@ def build(track, feats, places, old, missed_ll=None):
     loop = list(LineString(raw).simplify(3.0).coords)
     if math.dist(loop[0], loop[-1]) < 1:
         loop = loop[:-1]
+    # a closed loop has no first point: start every list (and so every SVG path) at the
+    # point farthest from where the recording started, never at the start itself
+    top = max(range(len(loop)), key=lambda i: math.dist(loop[i], loop[0]))
+    loop = loop[top:] + loop[:top]
     missed = [P.xy(la, lo) for la, lo in (missed_ll or [])]
     xs, ys = [p[0] for p in loop + missed], [p[1] for p in loop + missed]
     x0, x1, y0, y1 = min(xs) - PAD_M, max(xs) + PAD_M, min(ys) - PAD_M, max(ys) + PAD_M
@@ -280,6 +285,7 @@ def build(track, feats, places, old, missed_ll=None):
         "highlights": hl,
         "note": old.get("note", "") if old else "",
         "missed_ll": missed_ll or [],
+        "loop": [[round(v, 5) for v in P.ll(*p)] for p in loop],
         "missed": pathd([f(p) for p in missed]) if len(missed) > 1 else "",
     }
 
