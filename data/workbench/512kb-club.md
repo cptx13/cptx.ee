@@ -21,6 +21,8 @@ Based on the [512KB Club FAQ](https://512kb.club/faq/).
 
 ## notes
 
+[![512KB Club: blue team](/images/512kb-blue-team.svg)](https://512kb.club/)
+
 - Sent on 30 November 2026, listed by 7 December 2026 among the [blue team](https://512kb.club/#512).
 - **Where the 351.72 KB goes:** the homepage HTML is about 230 KB, because it lists every post; the stylesheet 52 KB; two JetBrains Mono fonts 65 KB; four small scripts 4 KB. With gzip the whole page travels as about 27 KB.
 - The banner adds 2.9 KB to every page, so the homepage now weighs about 354.5 KB.
