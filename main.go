@@ -528,6 +528,7 @@ func main() {
 	})
 	mux.Handle("/fonts/", staticFS)
 	mux.Handle("/js/", staticFS)
+	mux.Handle("/images/", staticFS) // site images, e.g. the 512KB Club badge in the footer
 	mux.Handle("/favicon.ico", staticFS)
 	mux.Handle("/favicon-16x16.png", staticFS)
 	mux.Handle("/favicon-32x32.png", staticFS)
