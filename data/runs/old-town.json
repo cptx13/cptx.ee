@@ -916,24 +916,6 @@
    "lon": 24.74956,
    "x": 552.7,
    "y": 312.2
-  },
-  {
-   "name": "Broken Line",
-   "note": "the broken arc for the 1994 Estonia ferry disaster",
-   "wiki": "https://en.wikipedia.org/wiki/Broken_Line",
-   "lat": 59.44242,
-   "lon": 24.75084,
-   "x": 576.6,
-   "y": 314.1
-  },
-  {
-   "name": "St. John's Church",
-   "note": "the church on Freedom Square",
-   "wiki": "https://en.wikipedia.org/wiki/St._John%27s_Church,_Tallinn",
-   "lat": 59.43372,
-   "lon": 24.74542,
-   "x": 477.1,
-   "y": 597.7
   }
  ],
  "note": "",
