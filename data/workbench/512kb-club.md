@@ -1,0 +1,27 @@
+---
+title: 512KB Club
+icon: gauge
+status: running
+order: 11
+summary: Keep the homepage of cptx.ee under 512 KB, uncompressed. On the blue team since December 2026, at 351.72 KB.
+link: https://512kb.club/
+hardware: the cptx.ee VM
+software: Firefox (network tab), git, Proton Mail, cptx.ee
+---
+## guide
+
+Based on the [512KB Club FAQ](https://512kb.club/faq/).
+
+1. **Weigh the homepage** in Firefox: open the network tab, tick "Disable cache", reload and wait for everything to load. The number that counts is the uncompressed size, not what was transferred.
+2. **Find the team:** under 100 KB is green, under 250 KB orange, under 512 KB blue.
+3. **Add the site to the club's list**, `_data/sites.yml` in its repository: domain, URL with the trailing slash, size in KB and the date it was checked.
+4. **Send the change as a patch** by plain-text email to the club's mailing list, and wait for the maintainer to merge it.
+5. **Show the banner** once the site is listed. The club blocks hotlinking, so the SVG is copied and served from this site; it sits in the footer.
+6. **When the size changes**, weigh it again and send a new patch.
+
+## notes
+
+- Sent on 30 November 2026, listed by 7 December 2026 among the [blue team](https://512kb.club/#512).
+- **Where the 351.72 KB goes:** the homepage HTML is about 230 KB, because it lists every post; the stylesheet 52 KB; two JetBrains Mono fonts 65 KB; four small scripts 4 KB. With gzip the whole page travels as about 27 KB.
+- The banner adds 2.9 KB to every page, so the homepage now weighs about 354.5 KB.
+- The orange team would need a lighter homepage, most of all a shorter list of posts.

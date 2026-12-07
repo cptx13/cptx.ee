@@ -1346,6 +1346,8 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .site-footer { color: var(--content-secondary); font-size: .92em; text-align: center; margin: 3em 0 2em; line-height: 1.9; }
 .site-footer a { color: inherit; }
 .site-footer p { margin: 0; }
+.site-footer .site-badge { margin-top: .6em; line-height: 0; }
+.site-footer .site-badge img { display: inline-block; vertical-align: middle; }
 
 /* /newsletter/: digest sections, sign-up form, kiosk of issues */
 .nl-lead { margin: 1.2em 0 0; font-size: .8em; color: var(--content-secondary); }

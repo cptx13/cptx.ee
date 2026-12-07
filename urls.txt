@@ -629,6 +629,7 @@
 /pockets/cheatsheet/
 /pockets/weekendreads/
 /pockets/workbench/
+/pockets/workbench/512kb-club/
 /pockets/workbench/cptx-ee/
 /pockets/workbench/darkos/
 /pockets/workbench/every-street/

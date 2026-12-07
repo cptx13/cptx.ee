@@ -26,6 +26,7 @@
   <g v-if="name == 'gamepad'"><rect x="6" y="2.5" width="12" height="19" rx="2"/><rect x="8" y="4.5" width="8" height="6" rx=".6"/><path d="M8.5 15h3"/><path d="M10 13.5v3"/><circle cx="15" cy="14" r=".8"/><circle cx="14" cy="16.5" r=".8"/></g>
   <g v-if="name == 'laptop'"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M3 18.5h18l-1.5-3.5h-15z"/></g>
   <g v-if="name == 'route'"><path d="M6.5 19.5c-2.2 0-3.5-1.6-3.5-3.4 0-2.6 2.6-3.6 4.6-4.6 2.4-1.2 3-2.4 3-3.9C10.6 5.4 12 4 14 4c2.4 0 3.6 1.7 3.6 3.6 0 2.2-1.8 3-3.4 3.9-1.5.8-2.4 1.6-2.4 3.1 0 1.2.9 2 2.2 2h3.5c1.7 0 3 1.2 3 2.6s-1.3 2.3-3 2.3z"/><circle cx="14" cy="7.6" r="1"/></g>
+  <g v-if="name == 'gauge'"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="M12 17l4.2-5.2"/><circle cx="12" cy="17" r="1.1"/><path d="M6.2 11.2l1.2.9"/><path d="M12 7.6v1.4"/><path d="M17.8 11.2l-1.2.9"/></g>
   <g v-if="name == 'cd'"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M7.2 9.2a5.5 5.5 0 0 1 2-2"/><path d="M16.8 14.8a5.5 5.5 0 0 1-2 2"/></g>
 </svg>
 </template>
