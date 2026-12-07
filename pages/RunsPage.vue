@@ -9,7 +9,7 @@
     <div v-if="hasWhole">
       <h2 class="addons-sub">every street so far</h2>
       <figure class="rn-map" v-html="whole"></figure>
-      <p class="rn-credit">{{ wholeStats }} · the streets I have run in orange, every loop underneath · map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+      <p class="rn-credit">{{ wholeStats }} · the streets I have run in orange · map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
       <h2 class="addons-sub">the loops</h2>
     </div>
 
@@ -28,7 +28,7 @@
       <li>A small script joins the end of the run to its beginning, so every loop is a closed line with no start, no finish and no time of day, and smooths it a little.</li>
       <li>The streets, parks and sea around the loop come from <a href="https://www.openstreetmap.org/">OpenStreetMap</a>. They are fetched once, when the run is added, and kept with it; the map is drawn on this server, so your browser loads nothing from anyone else.</li>
       <li>The numbered places are things I pass on the way, with their Wikipedia article when there is one.</li>
-      <li>The map at the top puts every loop together: a street counts as run when a loop passes within 15 metres of it. Guessed stretches, where a recording stopped early, never count.</li>
+      <li>The map at the top puts every loop together: a street counts as run when a loop passes within 15 metres of it, and only the streets are coloured, never the loops themselves, so the map shows where I have been without showing where every run begins. Guessed stretches, where a recording stopped early, never count.</li>
     </ul>
     <p class="rn-credit">map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
   </div>

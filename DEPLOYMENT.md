@@ -269,8 +269,9 @@ python3 scripts/runs-import.py ~/cptx-data/runs/tracks/<file>.kmz --slug <slug> 
 - Every loop is stored as `loop` (simplified lat/lon) starting at the point farthest from where
   the recording began, never at the start itself.
 - After every new loop, redraw the whole map: `python3 scripts/runs-map.py` writes
-  `data/runs-map.json` (base map, the street stretches within 15 m of any loop, the loops,
-  km of streets covered). Guessed `missed` stretches never count.
+  `data/runs-map.json` (base map, the street stretches within 15 m of any loop, km of
+  streets covered). Only streets are coloured, never the loops: overlaid, they would all meet
+  where every run starts. Guessed `missed` stretches never count.
 - New run: add `/archives/runs/<slug>/` to `urls.txt`. `--save-features FILE` keeps the fetched
   map data; `--features FILE` rebuilds offline from it.
 

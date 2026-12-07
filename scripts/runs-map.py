@@ -7,7 +7,8 @@
 Reads the loops stored in data/runs/*.json (field `loop`, written by runs-import.py),
 fetches the streets, parks and sea around all of them once, and writes data/runs-map.json:
 the base map as SVG paths, the street stretches within 15 m of any loop (drawn in the
-accent on the page), the loops themselves (drawn faint underneath), and the kilometres of street covered. Guessed stretches (`missed`)
+accent on the page; the loops themselves are never drawn here, since overlapping they
+would point to where every run starts), and the kilometres of street covered. Guessed stretches (`missed`)
 are never counted. Run it again after every new loop. Needs shapely.
 """
 import argparse, glob, importlib.util, json, math, os
@@ -104,9 +105,9 @@ def main():
             if frame.contains(LineString([(px, py), (px + .1, py)])):
                 lx, ly = f((px, py))
                 labels.append({"name": p["name"], "x": round(min(max(lx, 70), W - 70)), "y": round(min(max(ly, 20), H - 14))})
-    # the loops themselves, faint, so paths and squares missing from the street data still show
-    trails = [ri.pathd([f(p) for p in ri.chaikin(l)], True) for l in xy]
-    out = {"width": W, "height": H, "layers": layers, "covered": covered, "trails": trails, "labels": labels,
+    # only streets are coloured, never the loops: drawn on top of each other, the loops
+    # would all meet where I live
+    out = {"width": W, "height": H, "layers": layers, "covered": covered, "labels": labels,
            "loops": len(loops), "street_km": round(km, 1)}
     path = os.path.join(HERE, "..", "data", "runs-map.json")
     json.dump(out, open(path, "w"), ensure_ascii=False, indent=1)

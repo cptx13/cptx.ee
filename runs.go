@@ -66,7 +66,6 @@ type runsMap struct {
 	Height   int                 `json:"height"`
 	Layers   map[string][]string `json:"layers"`
 	Covered  []string            `json:"covered"`
-	Trails   []string            `json:"trails"`
 	Labels   []runLabel          `json:"labels"`
 	Loops    int                 `json:"loops"`
 	StreetKm float64             `json:"street_km"`
@@ -87,7 +86,7 @@ func loadRunsMap(path string) (*runsMap, error) {
 	if err := json.Unmarshal(raw, m); err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
-	all := append(append([]string{}, m.Covered...), m.Trails...)
+	all := append([]string{}, m.Covered...)
 	for _, l := range m.Layers {
 		all = append(all, l...)
 	}
@@ -112,11 +111,8 @@ func loadRunsMap(path string) (*runsMap, error) {
 	for _, l := range m.Labels {
 		fmt.Fprintf(&b, `<text class="m-label" x="%.0f" y="%.0f">%s</text>`, l.X, l.Y, html.EscapeString(l.Name))
 	}
-	b.WriteString(`<g class="m-trail">`)
-	for _, d := range m.Trails {
-		fmt.Fprintf(&b, `<path d="%s"/>`, d)
-	}
-	b.WriteString(`</g><g class="m-covered">`)
+	// streets only: the loops overlaid would meet where every run starts
+	b.WriteString(`<g class="m-covered">`)
 	for _, d := range m.Covered {
 		fmt.Fprintf(&b, `<path d="%s"/>`, d)
 	}
