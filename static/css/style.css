@@ -1582,6 +1582,6 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .pj-body h2 { font-family: var(--font-mono); font-size: 1rem; margin-top: 1.6rem; padding-bottom: .4rem; border-bottom: 1px solid var(--code-border); }
 /* Footer on one line: credits and links separated by dots, the badge at the end */
 .sf-line { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 0; margin: 0; color: var(--content-secondary); }
-.sf-line > * + *::before { content: "·"; margin: 0 .6em; color: var(--content-secondary); }
+.sf-line > * + *::before { content: "·"; display: inline-block; margin: 0 .6em; color: var(--content-secondary); text-decoration: none; }
 .sf-line a { color: var(--content-primary); }
 .sf-line span a { color: inherit; }
