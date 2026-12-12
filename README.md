@@ -38,41 +38,55 @@ content/*.md ──► GitHub (main) ──► check ──► VM pulls, builds,
                                                                   └──► new issue? ──► Buttondown ──► inboxes
 ```
 
-## Repository map
+## Where things are
 
-| Path | What lives there |
+```
+cptx.ee/
+├── content/     the writing: posts, pockets, newsletter issues, legal docs, manifesto
+├── data/        lists and collections: library, records, films, runs, cafés, projects, kept articles
+├── app/         the Go code that turns content and data into pages, one file per feature
+├── templates/   page layouts (.vue): pages/ for whole pages, components/ for shared parts
+├── static/      CSS, small JavaScript files, icons
+├── scripts/     tools: checks, importers for the collections, newsletter
+├── deploy/      how the server runs the site: systemd units and DEPLOYMENT.md
+├── .github/     automatic checks on every push
+├── main.go      starts the site (everything else is in app/)
+├── deploy.sh    run by the server every minute to publish what is on main
+├── urls.txt     every public URL, so none disappears by accident
+└── go.mod, go.sum, mise.toml   Go version and libraries
+```
+
+| To change… | Look in |
 |---|---|
-| `content/` | Posts (`posts/croquis` holds croquis and rimas, told apart by `categories`; `posts/recuerdos`), pockets (bedsidetable, cheatsheet), manifesto, legal docs, newsletter issues |
-| `pages/`, `components/` | Page templates (`.vue`, rendered on the server) |
-| `static/` | CSS, small JS files, icons and the 512KB Club badge (no web fonts) |
-| `data/library/` | The library: Libib export, shelves, overrides, generated `books.json`; the vinyl list `vinyl.csv` and generated `vinyl.json`; the film list `films.csv` and generated `films.json` |
-| `data/runs/` | One JSON file per run: title, distance, the loop and its map as SVG paths, the places along the way (made by `scripts/runs-import.py`) |
-| `data/reads.tsv` | Articles I kept (title, author, link only), shown on `/pockets/links/` |
-| `data/runs-map.json` | The "every street so far" map: street stretches covered by the loops |
-| `data/places.tsv`, `data/countries.tsv`, `data/land-*.txt` | City lights and the readers' country map |
-| `data/cafes/` | One markdown file per café of Café con C (`_template.md` shows the fields) |
-| `data/workbench/` | One markdown file per project: hardware, software, guide, notes |
+| A post, poem or recuerdo | `content/posts/` (`croquis/` holds croquis and rimas, told apart by `categories`; `recuerdos/`) |
+| Pockets, manifesto, legal docs, newsletter issues | `content/pockets/`, `content/manifesto.md`, `content/legaldocs/`, `content/newsletter/` |
+| Books, records, films | `data/library/` (lists by hand, `*.json` made by the importers in `scripts/`) |
+| Runs | `data/runs/` (one file per loop) and `data/runs-map.json` |
+| Projects and Café con C | `data/workbench/` (one file per project) and `data/cafes/` (one file per café; `_template.md` shows the fields) |
+| Kept articles | `data/reads.tsv` (title, author, link only) |
+| How a page looks | `templates/pages/` (one file per page) and `static/css/style.css` |
+| The menu and footer | `templates/components/SiteHeader.vue`, `SiteFooter.vue` |
+| How a page is put together | `app/` — see below |
+
+### The code in `app/`
+
+| File | What it does |
+|---|---|
 | `main.go` | Startup and routes |
-| `content.go` | Markdown loading, frontmatter, post IDs and URLs |
+| `content.go` | Reads the markdown: frontmatter, post IDs and URLs |
+| `build.go` | Writes the whole site into `dist/` (used by the checks) |
 | `site_extras.go` | Headers, compression, RSS, sitemap, `/healthz`, redirects |
-| `build.go` | Static build into `dist/` |
+| `library.go`, `vinyl.go`, `films.go`, `runs.go` | The archives: library, records, films, runs |
+| `photos.go`, `pockets_photos.go`, `bedside.go` | Photos, pockets, the bedside table |
+| `links.go`, `feeds.go`, `reads.go` | The links pocket: links, the blogs' feeds, kept articles |
+| `projects.go`, `workbench.go` | Projects, Café con C, the guide page of each project |
 | `addons.go`, `places.go`, `words.go` | On this day, the map of every post, city lights, the words I use most |
-| `bedside.go` | Books on the bedside table linked to their library pages |
-| `library.go` | Archives and library pages |
-| `vinyl.go` | The vinyl crate (`/archives/vinyl/`): records, square covers, listen links |
-| `films.go` | The film shelf (`/archives/films/`): films, posters, where-to-watch links |
-| `runs.go` | The runs (`/archives/runs/`): the loops, their maps and the places along the way |
-| `stats.go`, `geo.go`, `cloudnets.go` | Readers' counters: people's visits, countries and readers vs machines, without cookies or timers; visits from cloud networks count as machines (`/addons/readers/`) |
-| `newsletter.go` | Newsletter page, issues (`/newsletter/<n>/`, Spanish `/newsletter/<n>/es/`), kiosk covers |
-| `search.go` | Site-wide search (`/search/`) |
-| `legal.go` | `/legaldocs/` (privacy — including the newsletter —, cookies, how the site works) |
-| `feeds.go`, `reads.go` | The feed reader for the blogs I follow, and the kept articles |
-| `workbench.go` | `/pockets/workbench/` and one guide page per project |
-| `projects.go` | `/projects/` (featured, builds, sites) and `/projects/cafe-con-c/` |
-| `links.go` | `/pockets/links/`: the cheatsheet links, kept articles and the latest from the feeds |
-| `photos.go`, `pockets_photos.go` | Photos, pockets |
-| `scripts/` | `check.sh`, URL snapshot (`urls.sh`), live smoke test, link check, Lighthouse; importers for the library, vinyl, films and runs; newsletter draft/send; `readers-drop-country.py` to take a scraper burst out of past days |
-| `*.service`, `*.timer`, `deploy.sh` | How the VM runs and deploys the site |
+| `stats.go`, `geo.go`, `cloudnets.go` | Readers' counters, without cookies or timers |
+| `newsletter.go` | The newsletter page, issues and kiosk |
+| `search.go` | Search (`/search/`) |
+| `legal.go` | Legal docs (`/legaldocs/`) |
+| `weight.go` | Weighs the homepage for the 512KB Club |
+| `*_test.go` | Tests, run on every push |
 
 ## Posts and URLs
 
@@ -91,7 +105,7 @@ showTags: true
 
 Croquis, rimas and recuerdos get URLs like `/croquis/202611151/`: the date plus the post's position among same-day posts, ordered by filename. Adding `id: 202611151` pins that number, so a post keeps its URL if its date or filename changes. Old `/posts/<section>/<slug>/` addresses redirect to the new ones, and the poems' former `/croquis/<id>/` addresses redirect to `/rimas/<id>/`.
 
-Deployment details are in [DEPLOYMENT.md](DEPLOYMENT.md).
+How the server deploys the site is in [deploy/DEPLOYMENT.md](deploy/DEPLOYMENT.md).
 
 ## 512KB Club
 

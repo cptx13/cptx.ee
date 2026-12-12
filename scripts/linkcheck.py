@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Monthly external link check (T-05): python3 scripts/linkcheck.py
-Finds http(s) links in content/ and pages/, checks each once, and fails on links
+Finds http(s) links in content/ and templates/, checks each once, and fails on links
 that are gone (404/410, or the domain no longer resolves). Everything else
 (401/403/429, TLS errors, timeouts, Amazon short links) is a warning only."""
 import concurrent.futures as cf, pathlib, re, socket, sys, urllib.error, urllib.parse, urllib.request
 
 LINK = re.compile(r"https?://[^\s)\]\"'<>`]+")
 links = {}
-for p in list(pathlib.Path("content").rglob("*.md")) + list(pathlib.Path("pages").glob("*.vue")) + list(pathlib.Path("components").glob("*.vue")):
+for p in list(pathlib.Path("content").rglob("*.md")) + list(pathlib.Path("templates").rglob("*.vue")):
     for m in LINK.findall(p.read_text(encoding="utf-8", errors="ignore")):
         u = m.rstrip(".,;:")
         if "cptx.ee" not in u:
