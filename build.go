@@ -67,11 +67,33 @@ func buildStaticSite(
 	}
 
 	// Home page
+	latest := allPostsForPool
+	if len(latest) > 10 {
+		latest = latest[:10]
+	}
 	if err := writePage("index.html", "HomePage", map[string]any{
-		"posts":        toPostList(allPostsForPool),
+		"posts":        toPostList(latest),
 		"postCount":    postCount,
 		"onThisDay":    []any{},
 		"hasOnThisDay": false,
+	}); err != nil {
+		return err
+	}
+	countPrefix := func(prefix string) int {
+		n := 0
+		for _, p := range allPostsForPool {
+			if strings.HasPrefix(p.Path, prefix) {
+				n++
+			}
+		}
+		return n
+	}
+	if err := writePage("writing/index.html", "WritingPage", map[string]any{
+		"posts":          toPostList(allPostsForPool),
+		"postCount":      postCount,
+		"croquisCount":   countPrefix("/croquis/"),
+		"rimasCount":     countPrefix("/rimas/"),
+		"recuerdosCount": countPrefix("/recuerdos/"),
 	}); err != nil {
 		return err
 	}
