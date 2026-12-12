@@ -102,7 +102,7 @@ func TestParsePostPaths(t *testing.T) {
 
 func TestCacheControlFor(t *testing.T) {
 	cases := map[string]string{
-		"/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2": "public, max-age=2592000",
+		"/fonts/old.woff2":      "",
 		"/css/style.css":        "public, max-age=3600",
 		"/js/photos.js":         "public, max-age=3600",
 		"/favicon.ico":          "public, max-age=604800",

@@ -557,7 +557,6 @@ func main() {
 		}
 		renderPage(w, engine, "SearchPage", searchData(searchIdx, r.URL.Query().Get("q")))
 	})
-	mux.Handle("/fonts/", staticFS)
 	mux.Handle("/js/", staticFS)
 	mux.Handle("/images/", staticFS) // site images, e.g. the 512KB Club badge in the footer
 	mux.Handle("/favicon.ico", staticFS)

@@ -386,8 +386,6 @@ const csp = "default-src 'self'; img-src 'self' data: https:; style-src 'self' '
 
 func cacheControlFor(path string) string {
 	switch {
-	case strings.HasPrefix(path, "/fonts/"):
-		return "public, max-age=2592000" // 30 days
 	case strings.HasPrefix(path, "/css/"), strings.HasPrefix(path, "/js/"):
 		return "public, max-age=3600" // 1 hour (files aren't fingerprinted)
 	case strings.HasPrefix(path, "/favicon"), path == "/apple-touch-icon.png", path == "/android-chrome-192x192.png":
