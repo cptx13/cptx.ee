@@ -1508,3 +1508,16 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
   .lk-line { grid-template-columns: 4.8rem minmax(0, 1fr); }
   .lk-by { grid-column: 2; text-align: left; margin-top: -.2rem; }
 }
+
+/* Café con C: same-size cards in three columns; an open card takes the whole row */
+.cc-list { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .75rem; align-items: stretch; }
+.cc-card { display: flex; flex-direction: column; }
+.cc-card summary { flex: 1; box-sizing: border-box; padding: .8rem .9rem; gap: .3rem; }
+.cc-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; min-height: 2.5em; }
+.cc-where { min-height: 1.4em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-ls { display: grid; grid-template-columns: repeat(2, max-content); gap: .25rem 1.2rem; }
+.cc-open { margin-top: auto; }
+.cc-card[open] { grid-column: 1 / -1; }
+.cc-card[open] summary { flex: none; }
+.cc-card[open] .cc-body { max-width: 36em; }
+@media (max-width: 480px) { .cc-list { grid-template-columns: 1fr; } }
