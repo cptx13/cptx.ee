@@ -152,6 +152,9 @@ func buildProjectsData(ps []Project, cs []Cafe) map[string]any {
 	meta := "series"
 	if len(cs) > 0 {
 		meta = strconv.Itoa(len(cs)) + " cafés"
+		if len(cs) == 1 {
+			meta = "1 café"
+		}
 	}
 	rows := []any{map[string]any{"Title": "café con c", "Href": "/projects/cafe-con-c/", "Meta": meta}}
 	for _, p := range ps {
