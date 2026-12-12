@@ -5,7 +5,7 @@
       <a href="/">cptx</a>
     </h1>
     <div class="header-tools">
-      <a class="theme-toggle" href="/search/" aria-label="Search" title="search">⌕</a>
+      <a class="theme-toggle" href="/search/" aria-label="Search" title="search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></a>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="light / dark">◐</button>
     </div>
   </div>

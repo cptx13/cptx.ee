@@ -347,8 +347,9 @@ hr {
 /* Redesign: the menu is a tree — each section a column, its pages under it */
 .tree {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: 1.1rem .75rem;
+  grid-template-columns: repeat(6, max-content);
+  justify-content: space-between;
+  gap: 1.1rem 1.25rem;
   padding-top: var(--header-menu-top-gap);
   font-family: var(--font-mono);
   font-size: small;
@@ -359,7 +360,10 @@ hr {
 .tree li:last-child:not(.tree-root)::before { content: "└ "; }
 .tree .tree-root { margin-bottom: .3rem; }
 .tree .tree-root a { color: var(--content-primary); }
-.tree a { color: inherit; }
+.tree a { color: inherit; text-decoration: none; }
+.tree a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 720px) { .tree { grid-template-columns: repeat(3, max-content); justify-content: start; column-gap: 2rem; } }
+@media (max-width: 380px) { .tree { grid-template-columns: repeat(2, max-content); } }
 .tree a:hover { color: var(--content-primary); }
 .header-tools { display: flex; gap: .5rem; }
 a.theme-toggle { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
