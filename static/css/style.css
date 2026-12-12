@@ -1590,3 +1590,5 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .sf-line { flex: 1 1 auto; min-width: 0; }
 .sf-badge img { width: 150px; height: 19px; }
 @media (max-width: 680px) { .site-footer.sf { flex-wrap: wrap; } }
+.sf-line { font-size: .75rem; }
+.sf-line > * + *::before { margin: 0 .4em; }
