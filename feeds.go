@@ -185,7 +185,7 @@ func fetchAllFeeds() *FeedCache {
 					Link:          item.Link,
 					Source:        name,
 					Date:          pubDate,
-					DateFormatted: pubDate.Format("2006.01.02"),
+					DateFormatted: pubDate.Format("02.01.2006"),
 				})
 			}
 			results[idx] = result{items: items}

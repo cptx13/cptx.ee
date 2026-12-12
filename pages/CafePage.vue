@@ -3,6 +3,7 @@
   <div class="list-container addons">
     <p class="addons-crumb"><a href="/projects/">projects</a> / café con c</p>
     <h1 class="addons-title">café con c</h1>
+    <p class="hm-stats">{{ count }} cafés · {{ cityCount }} cities · 2021–2022</p>
 
     <div class="cc-scale">
       <dl class="cc-letters">
@@ -23,11 +24,13 @@
 
     <div v-if="hasCafes" class="cc-list">
       <article v-for="c in cafes" class="cc-card" :id="c.Slug">
+        <p class="cc-top"><span>No. {{ c.Number }}</span><span>{{ c.Date }}</span></p>
         <h2 class="cc-name">{{ c.Name }}</h2>
-        <p class="cc-where">{{ c.Where }} · <a :href="c.Map" rel="noopener">map ↗</a></p>
+        <p v-if="c.HasWhere" class="cc-where">{{ c.Where }} · <a :href="c.Map" rel="noopener">map ↗</a></p>
         <p class="cc-scores"><span v-for="s in c.Scores" class="cc-score" :title="s.Label" :aria-label="s.Label"><b>{{ s.Letter }}</b> {{ s.Dots }}</span></p>
-        <div v-if="c.HasBody" class="cc-body" v-html="c.Body"></div>
-        <p class="cc-facts"><span v-if="c.HasPrice">{{ c.Price }} · </span><span v-if="c.HasInfo">{{ c.Info }} · </span>visited {{ c.Visited }}</p>
+        <p class="cc-cptx">cptx {{ c.CPTX }} / 4</p>
+        <div v-if="c.HasBody" class="cc-body" lang="es" v-html="c.Body"></div>
+        <p v-if="c.HasPrice" class="cc-facts">{{ c.Price }}<span v-if="c.HasInfo"> · {{ c.Info }}</span></p>
       </article>
     </div>
     <p v-else class="hm-legend">No cafés yet.</p>

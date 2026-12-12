@@ -1457,3 +1457,12 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .cc-scores b { color: var(--content-primary); letter-spacing: 0; }
 .cc-body { font-family: var(--font-read); font-size: 1rem; line-height: 1.6; }
 .cc-body p { margin: 0 0 .5em; }
+.hub-text { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.hub-sub { color: var(--content-secondary); font-size: small; }
+.hub-big .hub-row { padding: 1rem 0; }
+.hub-big .hub-name { font-size: 1.25rem; font-weight: bold; }
+.cc-top { margin: 0; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: small; color: var(--content-secondary); }
+.cc-cptx { margin: 0; font-family: var(--font-mono); font-size: small; color: var(--content-secondary); }
+
+/* Redesign: the title is /cptx, slanted */
+.header-title a { font-style: italic; letter-spacing: -.02em; }

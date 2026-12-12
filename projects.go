@@ -22,10 +22,10 @@ const cafesDir = "data/cafes"
 
 // Cafe is one place on the Café con C page.
 type Cafe struct {
-	Slug, Name, City, Address, Visited, Price, Info, Map string
-	C, P, T, X                                           int
-	Draft                                                bool
-	Body                                                 string // rendered HTML, Carlos's words
+	Slug, Number, Name, City, Address, Date, Price, Info, Map string
+	C, P, T, X                                                int
+	Draft                                                     bool
+	Body                                                      string // rendered HTML, Carlos's words
 }
 
 var siteCafes []Cafe
@@ -47,12 +47,12 @@ func loadCafes(dir string, withDrafts bool) ([]Cafe, error) {
 		}
 		fm, body := parseFrontmatter(string(b))
 		c := Cafe{
-			Slug: strings.TrimSuffix(base, ".md"), Name: fm["name"], City: fm["city"], Address: fm["address"],
-			Visited: fm["visited"], Price: fm["price"], Info: fm["info"], Map: fm["map"],
+			Slug: strings.TrimSuffix(base, ".md"), Number: fm["number"], Name: fm["name"], City: fm["city"], Address: fm["address"],
+			Date: fm["date"], Price: fm["price"], Info: fm["info"], Map: fm["map"],
 			Draft: fm["draft"] == "true", Body: strings.TrimSpace(renderMarkdown(body)),
 		}
-		if c.Name == "" || c.City == "" {
-			return nil, fmt.Errorf("%s: needs name: and city:", f)
+		if c.Name == "" || len(c.Date) != 10 {
+			return nil, fmt.Errorf("%s: needs name: and date: (YYYY-MM-DD)", f)
 		}
 		for _, s := range []struct {
 			key string
@@ -69,12 +69,12 @@ func loadCafes(dir string, withDrafts bool) ([]Cafe, error) {
 		}
 		out = append(out, c)
 	}
-	sort.SliceStable(out, func(i, j int) bool { return out[i].Visited > out[j].Visited })
+	sort.SliceStable(out, func(i, j int) bool { return out[i].Date > out[j].Date })
 	return out, nil
 }
 
 var cafeSorts = []struct{ Key, Label string }{
-	{"visited", "visited"}, {"c", "C"}, {"p", "P"}, {"t", "T"}, {"x", "X"}, {"city", "city"}, {"name", "name"},
+	{"date", "date"}, {"cptx", "cptx"}, {"c", "C"}, {"p", "P"}, {"t", "T"}, {"x", "X"}, {"city", "city"}, {"name", "name"},
 }
 
 func cafeScore(c Cafe, k string) int {
@@ -87,6 +87,19 @@ func cafeScore(c Cafe, k string) int {
 		return c.T
 	}
 	return c.X
+}
+
+// cptxAvg is the CPTX mark: the average of the four letters, as in the original reviews.
+func cptxAvg(c Cafe) string {
+	return strconv.FormatFloat(float64(c.C+c.P+c.T+c.X)/4, 'f', -1, 64)
+}
+
+// dmy turns 2022-02-16 into 16.02.2022 (day, month, year).
+func dmy(iso string) string {
+	if len(iso) != 10 {
+		return iso
+	}
+	return iso[8:10] + "." + iso[5:7] + "." + iso[0:4]
 }
 
 // dots draws a score as four characters: ●●●○.
@@ -102,7 +115,7 @@ func cafeCard(c Cafe) map[string]any {
 	}
 	where := c.City
 	if c.Address != "" {
-		where = c.Address + " · " + c.City
+		where = strings.Trim(c.Address+" · "+c.City, " ·")
 	}
 	names := map[string]string{"C": "calidad", "P": "precio", "T": "temática", "X": "xclusividad"}
 	var scores []any
@@ -115,7 +128,8 @@ func cafeCard(c Cafe) map[string]any {
 		})
 	}
 	return map[string]any{
-		"Slug": c.Slug, "Name": c.Name, "Where": where, "Map": mapURL, "Visited": c.Visited,
+		"Slug": c.Slug, "Number": c.Number, "Name": c.Name, "Where": where, "HasWhere": where != "", "Map": mapURL,
+		"Date": dmy(c.Date), "CPTX": cptxAvg(c),
 		"Price": c.Price, "HasPrice": c.Price != "", "Info": c.Info, "HasInfo": c.Info != "",
 		"Body": c.Body, "HasBody": c.Body != "", "Scores": scores, "Draft": c.Draft,
 	}
@@ -124,6 +138,10 @@ func cafeCard(c Cafe) map[string]any {
 func buildCafeData(cs []Cafe, sortKey string) map[string]any {
 	list := append([]Cafe(nil), cs...)
 	switch sortKey {
+	case "cptx":
+		sort.SliceStable(list, func(i, j int) bool {
+			return list[i].C+list[i].P+list[i].T+list[i].X > list[j].C+list[j].P+list[j].T+list[j].X
+		})
 	case "c", "p", "t", "x":
 		sort.SliceStable(list, func(i, j int) bool { return cafeScore(list[i], sortKey) > cafeScore(list[j], sortKey) })
 	case "city":
@@ -131,7 +149,7 @@ func buildCafeData(cs []Cafe, sortKey string) map[string]any {
 	case "name":
 		sort.SliceStable(list, func(i, j int) bool { return strings.ToLower(list[i].Name) < strings.ToLower(list[j].Name) })
 	default:
-		sortKey = "visited"
+		sortKey = "date"
 	}
 	var cards, sorts []any
 	for _, c := range list {
@@ -139,28 +157,66 @@ func buildCafeData(cs []Cafe, sortKey string) map[string]any {
 	}
 	for _, s := range cafeSorts {
 		href := "/projects/cafe-con-c/"
-		if s.Key != "visited" {
+		if s.Key != "date" {
 			href += "?sort=" + s.Key
 		}
 		sorts = append(sorts, map[string]any{"Label": s.Label, "Href": href, "Active": s.Key == sortKey})
 	}
-	return map[string]any{"cafes": cards, "count": len(list), "hasCafes": len(list) > 0, "sorts": sorts}
-}
-
-// buildProjectsData is /projects/: Café con C first, then the workbench guides.
-func buildProjectsData(ps []Project, cs []Cafe) map[string]any {
-	meta := "series"
-	if len(cs) > 0 {
-		meta = strconv.Itoa(len(cs)) + " cafés"
-		if len(cs) == 1 {
-			meta = "1 café"
+	cities := map[string]bool{}
+	for _, c := range list {
+		if c.City != "" {
+			cities[c.City] = true
 		}
 	}
-	rows := []any{map[string]any{"Title": "café con c", "Href": "/projects/cafe-con-c/", "Meta": meta}}
-	for _, p := range ps {
-		rows = append(rows, map[string]any{"Title": p.Title, "Href": "/pockets/workbench/" + p.Slug + "/", "Meta": workbenchStatus[p.Status]})
+	return map[string]any{"cafes": cards, "count": len(list), "hasCafes": len(list) > 0, "sorts": sorts, "cityCount": len(cities)}
+}
+
+// projectKinds sorts the workbench projects into the categories of /projects/.
+var projectKinds = map[string]string{
+	"every-street": "featured",
+	"cptx-ee":      "sites", "512kb-club": "sites", "notai-ee": "sites", "templat-ee": "sites",
+}
+
+var projectCategories = []struct{ Slug, Title string }{{"builds", "builds"}, {"sites", "sites"}}
+
+func projectKind(p Project) string {
+	if k, ok := projectKinds[p.Slug]; ok {
+		return k
 	}
-	return map[string]any{"projects": rows}
+	return "builds"
+}
+
+func projectRow(p Project) map[string]any {
+	return map[string]any{"Title": p.Title, "Href": "/pockets/workbench/" + p.Slug + "/", "Meta": workbenchStatus[p.Status], "Summary": p.Summary}
+}
+
+// buildProjectsData is /projects/: the big ones first, then the categories.
+func buildProjectsData(ps []Project, cs []Cafe) map[string]any {
+	featured := []any{map[string]any{"Title": "café con c", "Href": "/projects/cafe-con-c/", "Meta": strconv.Itoa(len(cs)) + " cafés", "Summary": "My favourite cafés, on the Gio scale: C · P · T · X."}}
+	counts := map[string]int{}
+	for _, p := range ps {
+		k := projectKind(p)
+		if k == "featured" {
+			featured = append(featured, projectRow(p))
+			continue
+		}
+		counts[k]++
+	}
+	var cats []any
+	for _, c := range projectCategories {
+		cats = append(cats, map[string]any{"Title": c.Title, "Href": "/projects/" + c.Slug + "/", "Meta": strconv.Itoa(counts[c.Slug]) + " projects"})
+	}
+	return map[string]any{"featured": featured, "categories": cats}
+}
+
+func buildCategoryData(ps []Project, slug, title string) map[string]any {
+	var rows []any
+	for _, p := range ps {
+		if projectKind(p) == slug {
+			rows = append(rows, projectRow(p))
+		}
+	}
+	return map[string]any{"title": title, "projects": rows}
 }
 
 func registerProjects(mux *http.ServeMux, render func(http.ResponseWriter, string, map[string]any), notFound http.HandlerFunc) {
@@ -171,6 +227,12 @@ func registerProjects(mux *http.ServeMux, render func(http.ResponseWriter, strin
 		case "/projects/cafe-con-c/":
 			render(w, "CafePage", buildCafeData(siteCafes, r.URL.Query().Get("sort")))
 		default:
+			for _, c := range projectCategories {
+				if r.URL.Path == "/projects/"+c.Slug+"/" {
+					render(w, "ProjectCategoryPage", buildCategoryData(siteProjects, c.Slug, c.Title))
+					return
+				}
+			}
 			notFound(w, r)
 		}
 	})

@@ -185,9 +185,9 @@ func parsePost(content, filePath, root string) (*Post, error) {
 			}
 		}
 	}
-	post.DateFormatted = post.Date.Format("2006.01.02")
+	post.DateFormatted = post.Date.Format("02.01.2006")
 	post.DateYear = post.Date.Format("06")
-	post.DateShort = post.Date.Format("06.01.02")
+	post.DateShort = post.Date.Format("02.01.06")
 
 	// Parse categories and tags
 	post.Categories = fmStringSlice(fm, "categories")

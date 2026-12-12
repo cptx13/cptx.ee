@@ -1976,7 +1976,9 @@
 /posts/recuerdos/998---ganas-de-mudanza/
 /posts/recuerdos/999---sol-en-kalamaja/
 /projects/
+/projects/builds/
 /projects/cafe-con-c/
+/projects/sites/
 /recuerdos/202108141/
 /recuerdos/202108151/
 /recuerdos/202108161/

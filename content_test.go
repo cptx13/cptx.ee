@@ -91,7 +91,7 @@ func TestParsePostPaths(t *testing.T) {
 		if p.Section != tc.section || p.Path != tc.path {
 			t.Errorf("%s: section=%q path=%q, want %q %q", tc.file, p.Section, p.Path, tc.section, tc.path)
 		}
-		if p.DateFormatted != "2026.10.03" {
+		if p.DateFormatted != "03.10.2026" {
 			t.Errorf("%s: date %q", tc.file, p.DateFormatted)
 		}
 	}
