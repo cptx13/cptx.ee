@@ -45,7 +45,7 @@
     </ul>
     <ul>
       <li class="tree-root"><a href="/newsletter/">/newsletter</a></li>
-      <li><a href="/newsletter/">issues</a></li>
+      <li><a href="/newsletter/#nl-email">subscribe</a></li>
       <li><a href="/newsletter/kiosk/">kiosk</a></li>
     </ul>
     <ul>

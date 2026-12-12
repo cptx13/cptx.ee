@@ -1636,3 +1636,11 @@ html:not(.dark) {
 .single-content, .post-end { max-width: none; }
 .single-content p, .single-content blockquote p, .cc-body p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
 .single-content.poem p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+
+/* footer: the 512KB badge stays on the footer line, aligned right, on phones too (2026-12-12) */
+.sf-badge { margin-left: auto; align-self: center; }
+@media (max-width: 680px) {
+  .site-footer.sf { flex-direction: row; flex-wrap: nowrap; align-items: center; }
+  .sf-line { flex-direction: column; align-items: flex-start; }
+  .sf-line > * + *::before { content: none; }
+}
