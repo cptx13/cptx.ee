@@ -91,18 +91,6 @@ showTags: true
 
 Croquis, rimas and recuerdos get URLs like `/croquis/202611151/`: the date plus the post's position among same-day posts, ordered by filename. Adding `id: 202611151` pins that number, so a post keeps its URL if its date or filename changes. Old `/posts/<section>/<slug>/` addresses redirect to the new ones, and the poems' former `/croquis/<id>/` addresses redirect to `/rimas/<id>/`.
 
-## Run it locally
-
-You need [mise](https://mise.jdx.dev/) (it installs the pinned Go version) or Go 1.26+.
-
-```sh
-git clone https://github.com/cptx13/cptx.ee && cd cptx.ee
-mise install
-FEEDS_AUTO_REFRESH=0 mise exec -- go run .     # http://localhost:8080
-```
-
-`PORT` changes the port; `CAFE_DRAFTS=1` also shows draft cafés. Photos and book covers aren't in the repository, so locally the photo pages are empty and books show their generated stand-in covers. Before pushing a change, run `scripts/check.sh`.
-
 Deployment details are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Security
