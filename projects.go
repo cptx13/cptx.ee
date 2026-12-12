@@ -240,13 +240,18 @@ func registerProjects(mux *http.ServeMux, render func(http.ResponseWriter, strin
 
 // writeProjectsPages puts /projects/ and /projects/cafe-con-c/ in dist/ (urls.txt, sitemap, check.sh).
 func writeProjectsPages(engine *htmlc.Engine, distDir string) error {
-	for dir, page := range map[string]struct {
+	type page struct {
 		comp string
 		data map[string]any
-	}{
+	}
+	pages := map[string]page{
 		"projects":            {"ProjectsPage", buildProjectsData(siteProjects, siteCafes)},
 		"projects/cafe-con-c": {"CafePage", buildCafeData(siteCafes, "")},
-	} {
+	}
+	for _, c := range projectCategories {
+		pages["projects/"+c.Slug] = page{"ProjectCategoryPage", buildCategoryData(siteProjects, c.Slug, c.Title)}
+	}
+	for dir, page := range pages {
 		html, err := engine.RenderPageString(page.comp, page.data)
 		if err != nil {
 			return fmt.Errorf("%s: %w", page.comp, err)
