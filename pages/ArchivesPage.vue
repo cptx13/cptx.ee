@@ -8,7 +8,7 @@
       <a v-if="hasVinyl" class="hub-row" href="/archives/vinyl/"><span class="hub-name">vinyl</span><span class="hub-meta">{{ vinylCount }} records</span></a>
       <a v-if="hasFilms" class="hub-row" href="/archives/films/"><span class="hub-name">films</span><span class="hub-meta">{{ filmsCount }} films</span></a>
       <a class="hub-row" href="/photos/"><span class="hub-name">photos</span><span class="hub-meta">places</span></a>
-      <a v-if="hasRuns" class="hub-row" href="/archives/runs/"><span class="hub-name">runs</span><span class="hub-meta">{{ runsCount }} loops</span></a>
+      <a v-if="hasRuns" class="hub-row" href="/archives/runs/"><span class="hub-name">runs</span><span class="hub-meta">{{ runsCount }}</span></a>
       <span class="hub-row hub-soon"><span class="hub-name">cds</span><span class="hub-meta">soon</span></span>
     </nav>
   </div>
