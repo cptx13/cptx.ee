@@ -11,6 +11,11 @@
       <div><dt>hardware</dt><dd><span v-for="k in hardware" class="pj-part">{{ k }}</span></dd></div>
       <div><dt>software</dt><dd><span v-for="k in software" class="pj-part">{{ k }}</span></dd></div>
     </dl>
+    <dl v-if="hasWeight" class="pj-facts">
+      <div><dt>joined</dt><dd>{{ weight.joinedOn }} · <strong>{{ weight.joined }}</strong> · {{ weight.joinedFor }}</dd></div>
+      <div v-if="weight.hasNow"><dt>now</dt><dd>{{ weight.nowOn }} · <strong>{{ weight.now }}</strong> · {{ weight.nowFor }} · {{ weight.change }}</dd></div>
+      <div><dt>counted</dt><dd>homepage uncompressed, with the stylesheet, scripts and images it loads; weighed again at every deploy</dd></div>
+    </dl>
     <div class="wb-body pj-body" v-html="body"></div>
     <p class="hm-stats wb-back"><a href="/projects/">← all projects</a></p>
   </div>

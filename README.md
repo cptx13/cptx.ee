@@ -22,7 +22,7 @@ New croquis and rimas are also published as an [RSS feed](https://cptx.ee/index.
 
 ## How it works
 
-A small Go server renders markdown into HTML pages. No JavaScript framework, no database, no trackers and no web fonts (system font stacks only); the few scripts are small, plain JavaScript, and every page works without them. The home page stays under 512 KB ([512KB Club](https://512kb.club), blue team). The site counts its own readers (daily totals only, no cookies): see [readers](https://cptx.ee/addons/readers/).
+A small Go server renders markdown into HTML pages. No JavaScript framework, no database, no trackers and no web fonts (system font stacks only); the few scripts are small, plain JavaScript, and every page works without them. The homepage is kept light on purpose: see [512KB Club](#512kb-club). The site counts its own readers (daily totals only, no cookies): see [readers](https://cptx.ee/addons/readers/).
 
 - **Stack:** Go, [htmlc](https://github.com/dhamidi/htmlc) (server-side `.vue` templates), [dispatch](https://github.com/dhamidi/dispatch) (routing), [goldmark](https://github.com/yuin/goldmark) (markdown) and [gofeed](https://github.com/mmcdole/gofeed) (reads the blogs I follow for [links](https://cptx.ee/pockets/links/)).
 - **Writing** happens in an [Obsidian](https://obsidian.md/) vault; published pieces are copied here as markdown under `content/`.
@@ -92,6 +92,17 @@ showTags: true
 Croquis, rimas and recuerdos get URLs like `/croquis/202611151/`: the date plus the post's position among same-day posts, ordered by filename. Adding `id: 202611151` pins that number, so a post keeps its URL if its date or filename changes. Old `/posts/<section>/<slug>/` addresses redirect to the new ones, and the poems' former `/croquis/<id>/` addresses redirect to `/rimas/<id>/`.
 
 Deployment details are in [DEPLOYMENT.md](DEPLOYMENT.md).
+
+## 512KB Club
+
+cptx.ee is a member of the [512KB Club](https://512kb.club/), a list of sites whose homepage, with everything it loads, weighs less than 512 KB uncompressed. The aim is to keep bringing it down.
+
+| When | Homepage weight | Team |
+|---|---|---|
+| Joined, 30.11.2026 | 351.72 KB | blue (under 512 KB) |
+| 12.12.2026, after the redesign | 81.12 KB | green range (under 100 KB) |
+
+The redesign removed the web fonts and the full list of posts from the homepage. The current weight, measured again at every deploy, is on the [512KB Club project page](https://cptx.ee/pockets/workbench/512kb-club/).
 
 ## Security
 

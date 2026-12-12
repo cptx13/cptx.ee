@@ -26,4 +26,5 @@ Based on the [512KB Club FAQ](https://512kb.club/faq/).
 - Sent on 30 November 2026, listed by 7 December 2026 among the [blue team](https://512kb.club/#512).
 - **Where the 351.72 KB goes:** the homepage HTML is about 230 KB, because it lists every post; the stylesheet 52 KB; two JetBrains Mono fonts 65 KB; four small scripts 4 KB. With gzip the whole page travels as about 27 KB.
 - The banner adds 2.9 KB to every page, so the homepage now weighs about 354.5 KB.
-- The orange team would need a lighter homepage, most of all a shorter list of posts.
+- **12 December 2026, after the redesign: 81.12 KB.** The homepage shows the latest 10 posts instead of all of them (8 KB of HTML) and there are no web fonts any more. That is inside the green team's limit (under 100 KB); the next step is a new patch to the club (step 6).
+- Today's weight, measured at every deploy, is shown above.

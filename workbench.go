@@ -113,6 +113,8 @@ func buildProjectData(ps []Project, i int) map[string]any {
 	d["body"] = p.Body
 	d["link"] = p.Link
 	d["hasLink"] = p.Link != ""
+	d["hasWeight"] = p.Slug == "512kb-club"
+	d["weight"] = clubWeightData()
 	d["linkLabel"] = strings.TrimSuffix(strings.TrimPrefix(strings.TrimPrefix(p.Link, "https://"), "www."), "/")
 	kind := projectKind(p) // projects.go: featured, builds or sites
 	d["kind"], d["kindHref"] = kind, "/projects/"+kind+"/"

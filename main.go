@@ -621,6 +621,7 @@ func main() {
 	if err := buildStaticSite(engine, published, allPostsForPool, postsByCategory, postsBySection, pocketPosts, manifestoPost, toPostMap, toPostList, shufflePoolJSON, postCount, photoFolders, toFolderMap, toFolderList, toPhotoList); err != nil {
 		log.Fatalf("building static site: %v", err)
 	}
+	setHomeWeight("dist") // 512KB Club: weigh the homepage just built
 	if err := writeWorkbenchPages(engine, "dist", siteProjects); err != nil {
 		log.Printf("workbench pages: %v", err)
 	}
