@@ -3,6 +3,7 @@ name: "Starbucks"
 number: "030"
 date: 2022-03-06
 city: "Madrid"
+country: "Spain"
 c: 3
 p: 3
 t: 2

@@ -2,6 +2,8 @@
 name: "Caciquito"
 number: "013"
 date: 2022-01-15
+city: "Madrid"
+country: "Spain"
 c: 1
 p: 2
 t: 1

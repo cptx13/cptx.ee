@@ -3,6 +3,7 @@ name: "Café la Lonja"
 number: "032"
 date: 2022-03-12
 city: "Mallorca"
+country: "Spain"
 c: 3
 p: 3
 t: 2

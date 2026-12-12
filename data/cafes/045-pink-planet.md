@@ -3,6 +3,7 @@ name: "Pink Planet"
 number: "045"
 date: 2022-05-31
 city: "Madrid"
+country: "Spain"
 c: 2
 p: 4
 t: 1

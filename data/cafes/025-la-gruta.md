@@ -3,6 +3,7 @@ name: "La Gruta"
 number: "025"
 date: 2022-02-20
 city: "Madrid"
+country: "Spain"
 c: 2
 p: 2
 t: 1

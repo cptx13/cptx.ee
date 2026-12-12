@@ -2,6 +2,8 @@
 name: "Midtown"
 number: "014"
 date: 2022-01-22
+city: "Madrid"
+country: "Spain"
 c: 1
 p: 1
 t: 1

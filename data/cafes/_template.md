@@ -3,6 +3,7 @@ name: "Café name"
 number: "047"
 date: 2026-12-12
 city: "Tallinn"
+country: "Estonia"
 c: 3
 p: 3
 t: 3

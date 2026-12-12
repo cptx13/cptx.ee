@@ -2,6 +2,8 @@
 name: "Good News Coffee"
 number: "010"
 date: 2022-01-09
+city: "Madrid"
+country: "Spain"
 c: 2
 p: 3
 t: 3

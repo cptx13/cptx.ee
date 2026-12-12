@@ -3,6 +3,7 @@ name: "KLM Aerolíneas"
 number: "033"
 date: 2022-03-15
 city: "Amsterdam / Manchester"
+country: "Netherlands / United Kingdom"
 c: 1
 p: 3
 t: 1

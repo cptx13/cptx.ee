@@ -3,21 +3,25 @@
   <div class="list-container addons">
     <p class="addons-crumb"><a href="/projects/">projects</a> / café con c</p>
     <h1 class="addons-title">café con c</h1>
-    <p class="hm-stats">{{ count }} cafés · {{ cityCount }} cities · 2021–2022, back in 2026</p>
+    <p class="hm-stats">{{ count }} cafés · {{ cityCount }} cities · 2021–2022</p>
 
-    <p class="cc-intro">[Draft for Carlos to rewrite] Café con C keeps the coffees I've had and what I made of them. Every place gets four letters, each judged on the Gio scale, a fair way to rate anything that a friend of mine uses; the cptx mark is their average. The project paused in 2022 and is now back.</p>
 
-    <div class="cc-scale">
-      <dl class="cc-letters">
-        <div><dt>C</dt><dd>calidad · the coffee</dd></div>
-        <div><dt>P</dt><dd>precio · what you pay for what you get</dd></div>
-        <div><dt>T</dt><dd>temática · the vibe, the decoration</dd></div>
-        <div><dt>X</dt><dd>xclusividad · how special they make you feel</dd></div>
-      </dl>
-      <dl class="cc-gio"><div><dt><i class="bean"></i><i class="bean"></i><i class="bean"></i><i class="bean"></i></dt><dd>I like it, and can't see how anyone wouldn't</dd></div><div><dt><i class="bean"></i><i class="bean"></i><i class="bean"></i><i class="bean off"></i></dt><dd>I like it, and can see why someone wouldn't</dd></div><div><dt><i class="bean"></i><i class="bean"></i><i class="bean off"></i><i class="bean off"></i></dt><dd>not for me, but I can see why someone would</dd></div><div><dt><i class="bean"></i><i class="bean off"></i><i class="bean off"></i><i class="bean off"></i></dt><dd>not for me, and I can't see who it's for</dd></div></dl>
-    </div>
+    <section class="cc-how" aria-label="How the cafés are scored">
+      <ul class="cc-letters">
+        <li><b>C</b><span>calidad</span><small>the coffee</small></li>
+        <li><b>P</b><span>precio</span><small>what you pay for what you get</small></li>
+        <li><b>T</b><span>temática</span><small>the vibe, the decoration</small></li>
+        <li><b>X</b><span>xclusividad</span><small>how special they make you feel</small></li>
+      </ul>
+      <ul class="cc-gio">
+        <li><span class="cc-gio-b"><i class="bean"></i><i class="bean"></i><i class="bean"></i><i class="bean"></i></span><span>I like it, and can't see how anyone wouldn't</span></li>
+        <li><span class="cc-gio-b"><i class="bean"></i><i class="bean"></i><i class="bean"></i><i class="bean off"></i></span><span>I like it, and can see why someone wouldn't</span></li>
+        <li><span class="cc-gio-b"><i class="bean"></i><i class="bean"></i><i class="bean off"></i><i class="bean off"></i></span><span>not for me, but I can see why someone would</span></li>
+        <li><span class="cc-gio-b"><i class="bean"></i><i class="bean off"></i><i class="bean off"></i><i class="bean off"></i></span><span>not for me, and I can't see who it's for</span></li>
+      </ul>
+    </section>
 
-    <p v-if="hasCafes" class="hm-filters cc-sort"><span class="hm-filter-label">rank</span><a v-for="s in sorts" :href="s.Href" :class="{ 'hm-opt': true, 'hm-active': s.Active }" rel="nofollow">{{ s.Label }}</a></p>
+    <nav v-if="hasCafes" class="cc-rank" aria-label="Rank the cafés"><span class="cc-rank-l">rank by</span><a v-for="s in sorts" :href="s.Href" :class="{ 'cc-rank-o': true, 'cc-rank-on': s.Active }" rel="nofollow">{{ s.Label }}</a></nav>
 
     <div v-if="hasCafes" class="cc-list">
       <details v-for="c in cafes" class="cc-card" :id="c.Slug">

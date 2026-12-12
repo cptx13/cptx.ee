@@ -3,6 +3,7 @@ name: "Deus Café"
 number: "042"
 date: 2022-04-08
 city: "Madrid"
+country: "Spain"
 c: 4
 p: 4
 t: 4

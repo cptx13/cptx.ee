@@ -3,6 +3,7 @@ name: "La Máquina"
 number: "020"
 date: 2022-02-08
 city: "Madrid"
+country: "Spain"
 c: 1
 p: 1
 t: 1

@@ -2,6 +2,8 @@
 name: "Madame Sushita"
 number: "018"
 date: 2022-02-04
+city: "Madrid"
+country: "Spain"
 c: 2
 p: 1
 t: 4

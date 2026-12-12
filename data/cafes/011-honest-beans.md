@@ -2,6 +2,8 @@
 name: "Honest Beans"
 number: "011"
 date: 2022-01-09
+city: "Madrid"
+country: "Spain"
 c: 4
 p: 3
 t: 2

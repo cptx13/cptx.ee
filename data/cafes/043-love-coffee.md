@@ -3,6 +3,7 @@ name: "Love Coffee"
 number: "043"
 date: 2022-05-23
 city: "Madrid"
+country: "Spain"
 c: 2
 p: 1
 t: 2

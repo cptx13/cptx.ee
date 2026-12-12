@@ -2,6 +2,8 @@
 name: "Il Tavolo Verde"
 number: "006"
 date: 2022-01-07
+city: "Madrid"
+country: "Spain"
 c: 1
 p: 2
 t: 3

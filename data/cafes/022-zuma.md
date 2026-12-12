@@ -3,6 +3,7 @@ name: "Zuma"
 number: "022"
 date: 2022-02-12
 city: "Madrid"
+country: "Spain"
 c: 2
 p: 1
 t: 4

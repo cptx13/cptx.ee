@@ -2,6 +2,8 @@
 name: "Fass"
 number: "017"
 date: 2022-01-30
+city: "Madrid"
+country: "Spain"
 c: 2
 p: 2
 t: 3

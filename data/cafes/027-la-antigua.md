@@ -3,6 +3,7 @@ name: "La Antigua"
 number: "027"
 date: 2022-02-25
 city: "Madrid"
+country: "Spain"
 c: 2
 p: 1
 t: 2

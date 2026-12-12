@@ -2,6 +2,8 @@
 name: "Naji Specialty Coffee"
 number: "012"
 date: 2022-01-15
+city: "Madrid"
+country: "Spain"
 c: 3
 p: 3
 t: 1

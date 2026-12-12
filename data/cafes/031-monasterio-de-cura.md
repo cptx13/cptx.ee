@@ -3,6 +3,7 @@ name: "Monasterio de Cura"
 number: "031"
 date: 2022-03-11
 city: "Mallorca"
+country: "Spain"
 c: 3
 p: 3
 t: 4

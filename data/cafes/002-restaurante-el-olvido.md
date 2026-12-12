@@ -2,6 +2,8 @@
 name: "Restaurante El Olvido"
 number: "002"
 date: 2021-12-31
+city: "Madrid"
+country: "Spain"
 c: 3
 p: 3
 t: 1

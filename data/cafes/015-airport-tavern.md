@@ -2,6 +2,8 @@
 name: "Airport Tavern"
 number: "015"
 date: 2022-01-22
+city: "Madrid"
+country: "Spain"
 c: 1
 p: 2
 t: 2

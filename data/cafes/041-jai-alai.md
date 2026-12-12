@@ -3,6 +3,7 @@ name: "Jai Alai"
 number: "041"
 date: 2022-04-05
 city: "Madrid"
+country: "Spain"
 c: 2
 p: 1
 t: 4

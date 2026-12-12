@@ -2,6 +2,8 @@
 name: "Café Central"
 number: "008"
 date: 2022-01-08
+city: "Madrid"
+country: "Spain"
 c: 3
 p: 1
 t: 3

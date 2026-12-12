@@ -2,6 +2,8 @@
 name: "Ultramarinos Quintín"
 number: "016"
 date: 2022-01-23
+city: "Madrid"
+country: "Spain"
 c: 1
 p: 1
 t: 1

@@ -3,6 +3,7 @@ name: "La Trainera"
 number: "044"
 date: 2022-05-30
 city: "Madrid"
+country: "Spain"
 c: 2
 p: 2
 t: 3

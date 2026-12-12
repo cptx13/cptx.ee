@@ -22,10 +22,10 @@ const cafesDir = "data/cafes"
 
 // Cafe is one place on the Café con C page.
 type Cafe struct {
-	Slug, Number, Name, City, Address, Date, Price, Info, Map string
-	C, P, T, X                                                int
-	Draft                                                     bool
-	Body                                                      string // rendered HTML, Carlos's words
+	Slug, Number, Name, City, Country, Address, Date, Price, Info, Map string
+	C, P, T, X                                                         int
+	Draft                                                              bool
+	Body                                                               string // rendered HTML, Carlos's words
 }
 
 var siteCafes []Cafe
@@ -51,12 +51,12 @@ func loadCafes(dir string, withDrafts bool) ([]Cafe, error) {
 		}
 		fm, body := parseFrontmatter(string(b))
 		c := Cafe{
-			Slug: strings.TrimSuffix(base, ".md"), Number: fm["number"], Name: fm["name"], City: fm["city"], Address: fm["address"],
+			Slug: strings.TrimSuffix(base, ".md"), Number: fm["number"], Name: fm["name"], City: fm["city"], Country: fm["country"], Address: fm["address"],
 			Date: fm["date"], Price: fm["price"], Info: fm["info"], Map: fm["map"],
 			Draft: fm["draft"] == "true", Body: strings.TrimSpace(renderMarkdown(body)),
 		}
-		if c.Name == "" || len(c.Date) != 10 {
-			return nil, fmt.Errorf("%s: needs name: and date: (YYYY-MM-DD)", f)
+		if c.Name == "" || len(c.Date) != 10 || c.City == "" || c.Country == "" {
+			return nil, fmt.Errorf("%s: needs name:, date: (YYYY-MM-DD), city: and country:", f)
 		}
 		for _, s := range []struct {
 			key string
@@ -78,7 +78,7 @@ func loadCafes(dir string, withDrafts bool) ([]Cafe, error) {
 }
 
 var cafeSorts = []struct{ Key, Label string }{
-	{"score", "by score"}, {"date", "by date"}, {"c", "C"}, {"p", "P"}, {"t", "T"}, {"x", "X"},
+	{"score", "score"}, {"date", "date"}, {"c", "C"}, {"p", "P"}, {"t", "T"}, {"x", "X"},
 }
 
 func cafeScore(c Cafe, k string) int {
@@ -114,12 +114,12 @@ func dots(n int) string {
 func cafeCard(c Cafe) map[string]any {
 	mapURL := c.Map
 	if mapURL == "" {
-		q := strings.TrimSpace(c.Name + ", " + c.Address + ", " + c.City)
+		q := strings.TrimSpace(c.Name + ", " + c.Address + ", " + c.City + ", " + c.Country)
 		mapURL = "https://www.openstreetmap.org/search?query=" + url.QueryEscape(q)
 	}
-	where := c.City
+	where := c.City + ", " + c.Country
 	if c.Address != "" {
-		where = strings.Trim(c.Address+" · "+c.City, " ·")
+		where = c.Address + " · " + where
 	}
 	names := map[string]string{"C": "calidad", "P": "precio", "T": "temática", "X": "xclusividad"}
 	var scores []any

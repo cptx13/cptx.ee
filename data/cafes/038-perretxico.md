@@ -3,6 +3,7 @@ name: "Perretxico"
 number: "038"
 date: 2022-03-24
 city: "Madrid"
+country: "Spain"
 c: 3
 p: 2
 t: 1

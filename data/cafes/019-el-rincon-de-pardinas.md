@@ -2,6 +2,8 @@
 name: "El rincón de Pardiñas"
 number: "019"
 date: 2022-02-06
+city: "Madrid"
+country: "Spain"
 c: 1
 p: 2
 t: 2

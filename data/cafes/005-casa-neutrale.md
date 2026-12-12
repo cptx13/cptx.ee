@@ -2,6 +2,8 @@
 name: "Casa Neutrale"
 number: "005"
 date: 2022-01-07
+city: "Madrid"
+country: "Spain"
 c: 2
 p: 2
 t: 3

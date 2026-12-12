@@ -3,6 +3,7 @@ name: "Mayflower"
 number: "023"
 date: 2022-02-16
 city: "Madrid"
+country: "Spain"
 c: 3
 p: 3
 t: 3

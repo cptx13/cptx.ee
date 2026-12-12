@@ -3,6 +3,7 @@ name: "Religion Coffee"
 number: "040"
 date: 2022-04-02
 city: "Madrid"
+country: "Spain"
 c: 3
 p: 2
 t: 3

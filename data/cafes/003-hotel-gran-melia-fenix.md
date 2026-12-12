@@ -2,6 +2,8 @@
 name: "Hotel Gran Melia Fénix"
 number: "003"
 date: 2022-01-01
+city: "Madrid"
+country: "Spain"
 c: 2
 p: 2
 t: 3

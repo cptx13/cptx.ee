@@ -2,6 +2,8 @@
 name: "Hotel Only You Atocha"
 number: "004"
 date: 2022-01-01
+city: "Madrid"
+country: "Spain"
 c: 2
 p: 1
 t: 2

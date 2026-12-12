@@ -2,6 +2,8 @@
 name: "Delphina"
 number: "007"
 date: 2022-01-08
+city: "Madrid"
+country: "Spain"
 c: 1
 p: 1
 t: 2

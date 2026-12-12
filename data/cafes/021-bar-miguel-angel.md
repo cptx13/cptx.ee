@@ -3,6 +3,7 @@ name: "Bar Miguel Ángel"
 number: "021"
 date: 2022-02-08
 city: "Madrid"
+country: "Spain"
 c: 2
 p: 2
 t: 1

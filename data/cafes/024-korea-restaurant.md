@@ -3,6 +3,7 @@ name: "Korea Restaurant"
 number: "024"
 date: 2022-02-17
 city: "Madrid"
+country: "Spain"
 c: 2
 p: 2
 t: 3

@@ -2,6 +2,8 @@
 name: "East Crema Coffee"
 number: "001"
 date: 2021-12-12
+city: "Madrid"
+country: "Spain"
 c: 4
 p: 3
 t: 2

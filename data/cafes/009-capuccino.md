@@ -2,6 +2,8 @@
 name: "Capuccino"
 number: "009"
 date: 2022-01-09
+city: "Madrid"
+country: "Spain"
 c: 2
 p: 1
 t: 3
