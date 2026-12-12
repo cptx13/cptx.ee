@@ -1539,3 +1539,44 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .cc-rank-o:hover { color: var(--content-primary); }
 .cc-rank-on { color: var(--content-primary); font-weight: bold; text-decoration: underline; text-decoration-color: var(--pk-accent, currentColor); text-underline-offset: 4px; }
 @media (max-width: 640px) { .cc-how { grid-template-columns: 1fr; } }
+
+/* Bedside: each book on two lines — title · year · author, then its three words */
+.pk-body li.bs-book { align-items: flex-start; padding: .35rem 0; }
+.bs-txt { display: flex; flex-direction: column; gap: .1rem; }
+.bs-sum { font-family: var(--font-mono); font-size: small; color: var(--content-secondary); }
+.bs-cover img { height: 52px; }
+
+/* Footer: links and credits on the left, the 512KB Club badge at a readable size on the right */
+.site-footer.sf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; text-align: left; border-top: 1px solid var(--code-border); padding-top: 1.2rem; margin-top: 3rem; font-family: var(--font-mono); font-size: small; }
+.sf p { margin: .2rem 0; }
+.sf-links a { color: var(--content-primary); }
+.sf-meta { color: var(--content-secondary); }
+.sf-meta a { color: inherit; }
+.sf-badge { line-height: 0; flex: none; }
+.sf-badge img { width: 187px; height: 24px; image-rendering: crisp-edges; }
+@media (max-width: 560px) { .site-footer.sf { flex-direction: column; align-items: flex-start; } }
+
+/* Projects: the big ones as cards, then each category as rows; one status chip everywhere */
+.pj-status { display: inline-block; font-family: var(--font-mono); font-size: 11px; line-height: 1.6; padding: 0 .5em; border: 1px solid var(--code-border); border-radius: 999px; color: var(--content-secondary); white-space: nowrap; }
+.pj-running { border-color: var(--pk-accent, currentColor); color: var(--content-primary); }
+.pj-featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin: 1rem 0 2rem; }
+.pj-card { display: flex; flex-direction: column; gap: .4rem; padding: 1rem; border: 1px solid var(--code-border); border-radius: 3px; text-decoration: none; color: var(--content-primary); font-family: var(--font-mono); }
+.pj-card:hover { border-color: var(--content-secondary); }
+.pj-top { display: flex; justify-content: space-between; align-items: center; }
+.pj-title { font-size: 1.2rem; font-weight: bold; }
+.pj-sum { font-size: small; color: var(--content-secondary); }
+.pj-cat { margin: 1.4rem 0; font-family: var(--font-mono); }
+.pj-cat .lk-head a { color: var(--content-primary); }
+.pj-row { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr) auto; gap: .9rem; align-items: baseline; padding: .45rem 0; border-bottom: 1px solid var(--code-border); text-decoration: none; color: var(--content-primary); }
+.pj-row:hover .pj-name { text-decoration: underline; text-underline-offset: 3px; }
+.pj-row .pj-sum { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 560px) { .pj-row { grid-template-columns: minmax(0, 1fr) auto; } .pj-row .pj-sum { grid-column: 1 / -1; grid-row: 2; white-space: normal; } }
+/* Project page: facts as a small table, then the guide */
+.pj-summary { color: var(--content-secondary); margin: 0 0 1rem; }
+.pj-facts { margin: 0 0 1.5rem; font-family: var(--font-mono); font-size: small; border-top: 1px solid var(--code-border); }
+.pj-facts div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .8rem; padding: .45rem 0; border-bottom: 1px solid var(--code-border); }
+.pj-facts dt { color: var(--content-secondary); }
+.pj-facts dd { margin: 0; display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+.pj-facts a { color: var(--content-primary); }
+.pj-part { color: var(--content-primary); }
+.pj-body h2 { font-family: var(--font-mono); font-size: 1rem; margin-top: 1.6rem; padding-bottom: .4rem; border-bottom: 1px solid var(--code-border); }

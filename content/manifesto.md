@@ -1,7 +1,7 @@
 ---
 title: "manifesto"
 author: cptx
-date: 2026-11-29
+date: 2026-12-12
 draft: false
 categories: ["manifesto"]
 tags: [manifesto]
@@ -20,50 +20,25 @@ Since creating this site, I have developed various ways to organize my existing 
 
 ### the principles
 
-- **file over app**: everything starts as a plain markdown file that I own and can open with anything, today and in twenty years.
-- **one source, many shapes**: the same files become pages, a feed, maps and heatmaps, without ever being rewritten for a platform.
-- **quiet by design**: no ads, no trackers, no cookies, no accounts. Pages are rendered on the server and read fine without JavaScript.
-- **nothing disappears**: old links keep working; removed pages redirect to where their content went.
-- **the words are mine**: AI helps me build and run this site, but it does not write here. It can fix a filename, a date or a broken link; every sentence on cptx.ee is written by me. Why, and what it costs, is in [*The apprentice and the brooms*](/croquis/202611291/).
-
----
+- **file over app**: everything starts as a plain markdown file that I own and can open with anything.
+- **quiet by design**: no ads, no trackers, no cookies, no web fonts; every page stays under 512 KB.
+- **nothing disappears**: old links keep working.
+- **the words are mine**: AI helps me build and run this site, but every sentence on it is written by me. Why, and what it costs: [*The apprentice and the brooms*](/croquis/202611291/).
 
 ### how it works
 
-**Writing.** Everything is written in my [Obsidian](https://obsidian.md/) vault, *Mathom*. Drafts stay there; when a piece is ready, it is copied into the site's repository as markdown, keeping the vault-only notes behind.
-
-**Code.** cptx.ee is a small [Go](https://go.dev/) application, built and maintained with the help of AI ([Claude](https://claude.ai) and the agent on exe.dev); it never writes the texts. [goldmark](https://github.com/yuin/goldmark) turns markdown into HTML, [htmlc](https://github.com/dhamidi/htmlc) renders the templates on the server and [dispatch](https://github.com/dhamidi/dispatch) handles the URLs. The source code and every published text live on [GitHub](https://github.com/cptx13/cptx.ee).
-
-**Publishing.** The site runs on a small [exe.dev](https://exe.dev) virtual machine that checks GitHub every minute. When something new arrives, it builds the site, starts it, checks that it answers, and only then replaces the running version; if anything fails, the previous version stays up. Every change is also tested on GitHub before and after it goes live: the build, that no existing URL breaks, and the live pages.
-
-**Extras.** On every start the server reads all the posts and builds the [addons](/addons/) (the archive map, the cities, the words, the reading list), the [library](/archives/library/), the [vinyl](/archives/vinyl/) crate and the [films](/archives/films/): book data comes from my Libib scans, with covers and details from [Open Library](https://openlibrary.org/) and other public catalogues; record covers come from [MusicBrainz](https://musicbrainz.org/) and the [Cover Art Archive](https://coverartarchive.org/), or are photos of our own copies; film details and posters come from the [Open Movie Database](https://www.omdbapi.com/). The [runs](/archives/runs/) are drawn here too: each loop comes from my own recording, closed so it has no start, no finish and no times, and the streets, parks and sea around it come from [OpenStreetMap](https://www.openstreetmap.org/), fetched once when the run is added. Photos, covers and posters live only on the server, and the recordings of my runs never reach it. A few times a day it also collects the newest posts from the blogs I follow, so your browser never has to. There is an [RSS feed](/index.xml) for the croquis and rimas, and a sitemap for everything else.
+I write in [Obsidian](https://obsidian.md/); finished pieces go to [GitHub](https://github.com/cptx13/cptx.ee), and a small [Go](https://go.dev/) server on [exe.dev](https://exe.dev) publishes them once every check has passed. The details are in [how this site works](/legaldocs/how-it-works/).
 
 ---
 
-### the sections
+### what is here
 
-My works are organized and distributed using the following system:
-
-- **[croquis](/categories/croquis/)** are quick, often rough notes made to capture the essence or form of a subject that may lead to more detailed work. Since November 2026, croquis tagged **#retales** are a new chapter: forgotten texts and tales, retold and repurposed like scraps of fabric.
-
-- **[rimas](/rimas/)** are poems. The name is the Spanish word for "rhyme," which I first used for my earlier poems to mark the quality and immediacy of some works.
-
-- **[recuerdos](/categories/recuerdos/)** are daily memories written from 2021 to 2024, a project that began as a naive attempt to document lived experiences but evolved into something far more demanding. What started as voluntary writing gradually transformed into a disciplined obligation, eventually stirring feelings of guilt with each passing day. Over 1,000 entries reflect the tension between the desire to preserve memory and the burden of maintaining the practice.
-
-- **[photos](/photos/)** are collections of photographs from various places and years, served directly from the server.
-
-- **[addons](/addons/)** are my playground, where I try new features that make the blog more immersive: an [archive map](/addons/map/) of every day I wrote, [what I wrote on this day](/addons/today/) in other years, the [cities that light up](/addons/places/) across my posts, the [words](/addons/words/) I keep coming back to, the [articles I kept](/addons/reads/) from other people next to the latest from the blogs I follow, and the [readers](/addons/readers/) who come by.
-
-- **[pockets](/pockets/)** comprise my daily resources, everything I would carry around if I could.
-  - **[bedsidetable](/pockets/bedsidetable/)**: Some books I have enjoyed recently.
-  - **[cheatsheet](/pockets/cheatsheet/)**: Some links I like to have at hand.
-  - **[workbench](/pockets/workbench/)**: My projects, each with a guide to how it is put together.
-
-- **[archives](/archives/)** are the things we keep: mathoms of a more physical kind.
-  - **[written by me](/archives/written-by-me/)**: published books—manuscripts that have been formatted, reviewed, and are considered complete.
-  - **[library](/archives/library/)**: some of the books Merzeede and I own, shown as covers or spines and shelved by genre, colour, author, decade, language or size. Not all of them have been scanned yet.
-  - **[vinyl](/archives/vinyl/)**: some of our records, by cover, sorted by genre, artist, decade or colour, with links to listen to each one.
-  - **[films](/archives/films/)**: some of our films on DVD and Blu-ray, by poster, sorted by genre, title, director, decade or colour, with links to read about each one and find where to watch it.
-  - **[runs](/archives/runs/)**: the loops I run, drawn as closed circuits with no start, no finish and no times, on a map of the streets around them, with the places I pass on the way, and one map that puts every loop together to show each street I have run so far. They are the logbook of an art project: [running every street in Tallinn](/pockets/workbench/every-street/). CDs are next.
-
-- **[newsletter](/newsletter/)** is a weekly issue by email, in English and Spanish: what changed here, what I wrote, what I wrote on the same days in earlier years, and what I have been reading, listening to and watching. Every issue is kept on the [kiosk](/newsletter/kiosk/).
+- **[writing](/writing/)**: everything I write, in one list.
+  - **[croquis](/categories/croquis/)**: quick, often rough notes; those tagged **#retales** are forgotten texts, retold.
+  - **[rimas](/rimas/)**: poems.
+  - **[recuerdos](/categories/recuerdos/)**: daily memories from 2021 to 2024, over 1,000 entries.
+- **[archives](/archives/)**: the things we keep: the books I [wrote](/archives/written-by-me/), our [library](/archives/library/), [vinyl](/archives/vinyl/) and [films](/archives/films/), the [photos](/photos/), and the [runs](/archives/runs/) of [every street in Tallinn](/pockets/workbench/every-street/).
+- **[pockets](/pockets/)**: what I would carry around: the [bedside table](/pockets/bedsidetable/), the [links](/pockets/links/) and the articles I kept, and other ways into the writing: [on this day](/addons/today/), the [map](/addons/map/), the [words](/addons/words/), the [city lights](/addons/places/) and the [readers](/addons/readers/).
+- **[projects](/projects/)**: what I make and keep going: [Café con C](/projects/cafe-con-c/), [every street in Tallinn](/pockets/workbench/every-street/), the [builds](/projects/builds/) and the [sites](/projects/sites/).
+- **[newsletter](/newsletter/)**: a weekly issue by email, in English and Spanish.
+- **[about](/about/)**: [contact](/contact/) and the [legal docs](/legaldocs/).

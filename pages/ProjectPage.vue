@@ -1,16 +1,18 @@
 <template>
-<AppLayout :pageTitle="Title + ' | workbench | cptx'" :description="Summary" :canonicalURL="'https://cptx.ee' + Href" :lang="'en'" :ogType="'article'">
+<AppLayout :pageTitle="Title + ' | projects | cptx'" :description="Summary" :canonicalURL="'https://cptx.ee' + Href" :lang="'en'" :ogType="'article'">
   <div class="list-container addons">
-    <p class="addons-crumb"><a href="/pockets/">pockets</a> / <a href="/pockets/workbench/">workbench</a> / {{ Title }}</p>
+    <p class="addons-crumb"><a href="/projects/">projects</a> / <a :href="kindHref">{{ kind }}</a> / {{ Title }}</p>
     <h1 class="addons-title">{{ Title }}</h1>
-    <p class="hm-stats"><span :class="'wb-status wb-' + Status">{{ StatusLabel }}</span> {{ Summary }}</p>
-    <p v-if="hasLink" class="hm-stats"><a :href="link">{{ linkLabel }} ↗</a></p>
-    <h2 class="addons-sub">hardware</h2>
-    <p class="wb-kit"><span v-for="k in hardware" class="wb-part">{{ k }}</span></p>
-    <h2 class="addons-sub">software</h2>
-    <p class="wb-kit"><span v-for="k in software" class="wb-part">{{ k }}</span></p>
-    <div class="wb-body" v-html="body"></div>
-    <p class="hm-stats wb-back"><a href="/pockets/workbench/">← all projects</a></p>
+    <p class="pj-summary">{{ Summary }}</p>
+    <dl class="pj-facts">
+      <div><dt>status</dt><dd><span :class="'pj-status pj-' + Status">{{ StatusLabel }}</span></dd></div>
+      <div><dt>kind</dt><dd><a :href="kindHref">{{ kind }}</a></dd></div>
+      <div v-if="hasLink"><dt>link</dt><dd><a :href="link">{{ linkLabel }} ↗</a></dd></div>
+      <div><dt>hardware</dt><dd><span v-for="k in hardware" class="pj-part">{{ k }}</span></dd></div>
+      <div><dt>software</dt><dd><span v-for="k in software" class="pj-part">{{ k }}</span></dd></div>
+    </dl>
+    <div class="wb-body pj-body" v-html="body"></div>
+    <p class="hm-stats wb-back"><a href="/projects/">← all projects</a></p>
   </div>
 </AppLayout>
 </template>

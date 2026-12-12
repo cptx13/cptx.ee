@@ -74,9 +74,21 @@ func linkBedside(p *Post, lib *library) {
 			month = strings.TrimSpace(g[1])
 			return m
 		}
-		b := bedsideMatch(lib, g[2], g[3])
+		// "… by Author — three word summary": the summary is shown on its own line
+		rest, sum := g[3], ""
+		if i := strings.Index(rest, " — "); i >= 0 {
+			rest, sum = rest[:i], strings.TrimSpace(rest[i+len(" — "):])
+		}
+		sumHTML := ""
+		if sum != "" {
+			sumHTML = `<span class="bs-sum">` + sum + `</span>`
+		}
+		b := bedsideMatch(lib, g[2], rest)
 		if b == nil {
-			return m
+			if sum == "" {
+				return m
+			}
+			return fmt.Sprintf(`<li class="bs-book"><span class="bs-txt"><span><em>%s</em>%s</span>%s</span></li>`, g[2], rest, sumHTML)
 		}
 		if month != "" && (len(b.Bedside) == 0 || b.Bedside[len(b.Bedside)-1] != month) {
 			b.Bedside = append(b.Bedside, month)
@@ -88,9 +100,9 @@ func linkBedside(p *Post, lib *library) {
 				b.path(), b.Key, b.ver, b.ThumbW*h/b.ThumbH, h)
 		}
 		if cover == "" { // no cover: keep the plain list line, just linked
-			return fmt.Sprintf(`<li><a href="%s"><em>%s</em></a>%s</li>`, b.path(), g[2], g[3])
+			return fmt.Sprintf(`<li class="bs-book"><span class="bs-txt"><span><a href="%s"><em>%s</em></a>%s</span>%s</span></li>`, b.path(), g[2], rest, sumHTML)
 		}
-		return fmt.Sprintf(`<li class="bs-book">%s<span><a href="%s"><em>%s</em></a>%s</span></li>`, cover, b.path(), g[2], g[3])
+		return fmt.Sprintf(`<li class="bs-book">%s<span class="bs-txt"><span><a href="%s"><em>%s</em></a>%s</span>%s</span></li>`, cover, b.path(), g[2], rest, sumHTML)
 	})
 	p.Content = template.HTML(out)
 }

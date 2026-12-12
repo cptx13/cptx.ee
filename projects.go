@@ -218,21 +218,28 @@ func projectRow(p Project) map[string]any {
 	return map[string]any{"Title": p.Title, "Href": "/pockets/workbench/" + p.Slug + "/", "Meta": workbenchStatus[p.Status], "Summary": p.Summary}
 }
 
-// buildProjectsData is /projects/: the big ones first, then the categories.
+// buildProjectsData is /projects/: the big ones as cards, then every build and
+// site as a row under its category, so every project is one click away.
 func buildProjectsData(ps []Project, cs []Cafe) map[string]any {
-	featured := []any{map[string]any{"Title": "café con c", "Href": "/projects/cafe-con-c/", "Meta": strconv.Itoa(len(cs)) + " cafés", "Summary": "My favourite cafés, on the Gio scale: C · P · T · X."}}
-	counts := map[string]int{}
+	featured := []any{map[string]any{"Title": "café con c", "Href": "/projects/cafe-con-c/", "Status": "running", "StatusLabel": "running",
+		"Meta": strconv.Itoa(len(cs)) + " cafés", "Summary": "My favourite cafés, on the Gio scale: C · P · T · X."}}
+	groups := map[string][]any{}
 	for _, p := range ps {
+		row := projectRow(p)
+		row["Status"] = p.Status
+		row["StatusLabel"] = workbenchStatus[p.Status]
 		k := projectKind(p)
 		if k == "featured" {
-			featured = append(featured, projectRow(p))
+			row["Meta"] = "guide"
+			featured = append(featured, row)
 			continue
 		}
-		counts[k]++
+		groups[k] = append(groups[k], row)
 	}
 	var cats []any
 	for _, c := range projectCategories {
-		cats = append(cats, map[string]any{"Title": c.Title, "Href": "/projects/" + c.Slug + "/", "Meta": strconv.Itoa(counts[c.Slug]) + " projects"})
+		cats = append(cats, map[string]any{"Title": c.Title, "Href": "/projects/" + c.Slug + "/",
+			"Meta": strconv.Itoa(len(groups[c.Slug])) + " projects", "Projects": groups[c.Slug]})
 	}
 	return map[string]any{"featured": featured, "categories": cats}
 }
