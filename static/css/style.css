@@ -1631,3 +1631,8 @@ html:not(.dark) {
 .kiosk-issue { box-shadow: 0 4px 10px rgba(0, 0, 0, .15); }
 .nl-kiosk { margin-top: 1.6rem; }
 @media print { html:not(.dark) { --content-primary: #000; --background: #fff; } }
+/* Justified prose that fills the column (2026-12-12): paragraphs only, with
+   hyphenation in the post's language; poems, lists, code and headings keep their lines. */
+.single-content, .post-end { max-width: none; }
+.single-content p, .single-content blockquote p, .cc-body p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+.single-content.poem p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
