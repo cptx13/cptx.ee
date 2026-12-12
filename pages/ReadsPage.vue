@@ -1,7 +1,7 @@
 <template>
 <AppLayout :pageTitle="'reads | cptx'" :description="'Articles from other people I have enjoyed, and the latest from the blogs I follow.'" :canonicalURL="'https://cptx.ee/addons/reads/'" :lang="'en'" :ogType="'website'">
   <div class="list-container addons">
-    <p class="addons-crumb"><a href="/addons/">addons</a> / reads</p>
+    <p class="addons-crumb"><a href="/pockets/">pockets</a> / reads</p>
     <h1 class="addons-title">reads</h1>
     <p class="addons-intro">Articles from other people I have enjoyed, and the latest from the {{ sourceCount }} blogs I follow in the <a href="/pockets/cheatsheet/">cheatsheet</a>.</p>
 

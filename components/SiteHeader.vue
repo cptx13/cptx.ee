@@ -36,11 +36,11 @@
       <li><a href="/addons/readers/">readers</a></li>
     </ul>
     <ul>
-      <li class="tree-root"><a href="/pockets/workbench/">/projects</a></li>
+      <li class="tree-root"><a href="/projects/">/projects</a></li>
       <li><a href="/pockets/workbench/every-street/">every-street</a></li>
+      <li><a href="/projects/cafe-con-c/">café-con-c</a></li>
       <li><a href="/pockets/workbench/cptx-ee/">cptx.ee</a></li>
       <li><a href="/pockets/workbench/kindle/">kindle</a></li>
-      <li><a href="/pockets/workbench/ipod/">ipod</a></li>
     </ul>
     <ul>
       <li class="tree-root"><a href="/newsletter/">/newsletter</a></li>

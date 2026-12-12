@@ -1,9 +1,9 @@
 <template>
 <AppLayout :pageTitle="'words | cptx'" :description="'The most used words across the archive, without articles or pronouns.'" :canonicalURL="'https://cptx.ee/addons/words/'" :lang="'es'" :ogType="'website'">
   <div class="list-container addons">
-    <p class="addons-crumb"><a href="/addons/">addons</a> / words</p>
+    <p class="addons-crumb"><a href="/pockets/">pockets</a> / words</p>
     <h1 class="addons-title">words</h1>
-    <p class="hm-stats">top 120 of {{ distinct }} different words · {{ yearLabel }} · articles, pronouns, prepositions and other small words left out</p>
+    <p class="hm-stats">top 120 of {{ distinct }} words · {{ yearLabel }}</p>
 
     <div class="hm-filters">
       <p><span class="hm-filter-label">year</span><a v-for="o in years" :href="o.Href" :class="{ 'hm-opt': true, 'hm-active': o.Active }" rel="nofollow">{{ o.Label }}</a></p>

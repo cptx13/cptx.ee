@@ -1419,3 +1419,41 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .writing-sections { font-family: var(--font-mono); font-size: small; color: var(--content-secondary); margin: .25rem 0 1.5rem; }
 .writing-sections a { color: var(--content-primary); }
 .writing-n { color: var(--content-secondary); }
+
+/* Redesign: every landing is a list of rows — name on the left, a short fact on the right */
+.hub { border-top: 1px solid var(--code-border); margin: 1rem 0 2rem; font-family: var(--font-mono); }
+.hub-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--code-border); text-decoration: none; color: var(--content-primary); }
+.hub-row:hover .hub-name { text-decoration: underline; text-underline-offset: 3px; }
+.hub-meta { color: var(--content-secondary); font-size: small; text-align: right; }
+.hub-soon { color: var(--content-secondary); }
+.nl-issues { margin-top: 2rem; }
+
+/* Redesign: filters are plain words, the chosen one bold and underlined */
+.hm-opt { padding: 0 .35em; color: var(--content-secondary); }
+.hm-active { background: none !important; color: var(--content-primary) !important; font-weight: bold; text-decoration: underline; text-decoration-color: var(--pk-accent, currentColor); text-underline-offset: 3px; }
+.pl-row.hm-active { background: none !important; }
+
+/* Redesign: words as plain text, brighter = used more */
+.wd-grid { gap: .15rem .9rem; }
+.wd-tile, html:not(.dark) .wd-tile { background: none !important; box-shadow: none !important; padding: .1em 0; font-size: .9em; }
+.wd-l1, html:not(.dark) .wd-l1, .wd-l2, html:not(.dark) .wd-l2 { color: var(--content-secondary) !important; }
+.wd-l3, html:not(.dark) .wd-l3, .wd-l4, html:not(.dark) .wd-l4 { color: var(--content-primary) !important; }
+.wd-l5, html:not(.dark) .wd-l5 { color: var(--pk-accent, var(--content-primary)) !important; font-weight: bold; }
+.wd-count { color: var(--content-secondary); opacity: 1; }
+
+/* Café con C */
+.cc-scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .5rem 2rem; font-family: var(--font-mono); font-size: small; margin: 1rem 0 1.5rem; }
+.cc-scale dl { margin: 0; }
+.cc-scale dl div { display: flex; gap: .8rem; padding: .15rem 0; }
+.cc-scale dt { min-width: 2.6rem; color: var(--content-primary); font-weight: bold; }
+.cc-gio dt { font-weight: normal; letter-spacing: .05em; color: var(--pk-accent, currentColor); }
+.cc-scale dd { margin: 0; color: var(--content-secondary); }
+.cc-sort { font-family: var(--font-mono); font-size: small; }
+.cc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+.cc-card { border: 1px solid var(--code-border); border-radius: 3px; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+.cc-name { margin: 0; font-size: 1.1rem; }
+.cc-where, .cc-facts { margin: 0; font-family: var(--font-mono); font-size: small; color: var(--content-secondary); }
+.cc-scores { margin: 0; display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-family: var(--font-mono); font-size: small; color: var(--pk-accent, currentColor); letter-spacing: .05em; }
+.cc-scores b { color: var(--content-primary); letter-spacing: 0; }
+.cc-body { font-family: var(--font-read); font-size: 1rem; line-height: 1.6; }
+.cc-body p { margin: 0 0 .5em; }

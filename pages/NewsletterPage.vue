@@ -3,17 +3,7 @@
   <div class="list-container addons">
     <h1 class="addons-title">newsletter</h1>
     <div v-if="notice" class="nl-notice" role="status"><p class="nl-notice-title">{{ noticeTitle }}</p><p>{{ notice }}</p></div>
-    <p class="addons-intro">The newsletter brings a weekly <strong>issue</strong> by email, in English and Spanish, and now and then a short note about the site. Every issue is also kept here, on the <a href="/newsletter/kiosk/">kiosk</a>.</p>
-
-    <p class="nl-lead">in an issue</p>
-    <div class="nl-sections">
-      <p><span class="nl-k">what changed</span> on the site</p>
-      <p><span class="nl-k">what was written</span> this week</p>
-      <p><span class="nl-k">this week, years ago</span> what I wrote on the same days in earlier years</p>
-      <p><span class="nl-k">what is being written</span> and might come next</p>
-      <p><span class="nl-k">articles I enjoyed</span> worth your weekend</p>
-      <p><span class="nl-k">reading, listening, watching</span> books, music, films and series</p>
-    </div>
+    <p class="hm-legend">Every Sunday, in English and Spanish. Every issue is also kept here.</p>
 
     <form v-if="signupOpen" class="nl-form" :action="signupAction" method="post">
       <label for="nl-email">your email</label>
@@ -33,16 +23,10 @@
       <p class="nl-note">Sign-up opens soon. Only your email address is kept; you confirm by email first, and every email has a one-click unsubscribe. <a class="nl-how" href="/legaldocs/privacy/#newsletter">How the newsletter works&nbsp;→</a></p>
     </form>
 
-    <h2 class="addons-sub">latest issues <a class="nl-more" href="/newsletter/kiosk/">the kiosk →</a></h2>
-    <div class="kiosk">
-      <KioskCover v-for="issue in issues" :issue="issue"></KioskCover>
-      <a v-if="!hasIssues" class="kiosk-issue kiosk-ghost" href="/newsletter/kiosk/">
-        <span class="kiosk-mast">cptx<span class="kiosk-mast-no">01</span></span>
-        <span class="kiosk-no">issue 01</span>
-        <span class="kiosk-head">coming soon</span>
-        <span class="kiosk-date">the first issue is on its way</span>
-      </a>
-    </div>
+    <nav class="hub nl-issues" aria-label="Issues">
+      <a v-for="issue in issues" class="hub-row" :href="issue.Path"><span class="hub-name">{{ issue.Title }}</span><span class="hub-meta">{{ issue.Label }} · {{ issue.Date }}</span></a>
+      <a class="hub-row" href="/newsletter/kiosk/"><span class="hub-name">kiosk</span><span class="hub-meta">every issue as a cover</span></a>
+    </nav>
   </div>
 </AppLayout>
 </template>

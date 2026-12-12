@@ -1,7 +1,7 @@
 <template>
 <AppLayout :pageTitle="'archive map · ' + title + ' | cptx'" :description="'Heatmap of every croquis, rima and recuerdo, day by day.'" :canonicalURL="'https://cptx.ee/addons/map/'" :lang="'en'" :ogType="'website'">
   <div class="list-container addons">
-    <p class="addons-crumb"><a href="/addons/">addons</a> / archive map</p>
+    <p class="addons-crumb"><a href="/pockets/">pockets</a> / archive map</p>
     <h1 class="addons-title">{{ title }}</h1>
     <p class="hm-stats">{{ total }} posts · {{ words }} words · {{ activeDays }} days · longest run {{ streakLabel }}</p>
 

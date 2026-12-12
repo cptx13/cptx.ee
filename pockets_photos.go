@@ -18,9 +18,11 @@ var pocketMeta = []struct {
 }{
 	{"bedsidetable", "bedside", "books I've enjoyed", "books"},
 	{"cheatsheet", "link", "links at hand", "links"},
-	{"workbench", "wrench", "my projects and how they are put together", ""},
 	{"weekendreads", "paper", "articles I enjoyed", "articles"},
 }
+
+// pocketLabels are the names shown on /pockets/ (redesign: short, like the menu).
+var pocketLabels = map[string]string{"bedsidetable": "bedside", "cheatsheet": "links", "weekendreads": "kept articles"}
 
 // buildPocketsData returns the template data for /pockets/: one entry per
 // pocket with its rendered content, an item count and the last-updated month.
@@ -43,7 +45,7 @@ func buildPocketsData(pocketPosts []*Post) []any {
 				meta = strconv.Itoa(n) + " " + pm.Unit
 			}
 		}
-		if updated != "" {
+		if updated != "" && meta == "" {
 			if meta != "" {
 				meta += " · "
 			}
@@ -59,6 +61,7 @@ func buildPocketsData(pocketPosts []*Post) []any {
 		out = append(out, map[string]any{
 			"Slug":        pm.Slug,
 			"Title":       pm.Slug,
+			"Label":       pocketLabels[pm.Slug],
 			"Icon":        pm.Icon,
 			"Desc":        pm.Desc,
 			"Meta":        meta,

@@ -1,7 +1,7 @@
 <template>
 <AppLayout :pageTitle="'city lights | cptx'" :description="'A pixel map of the world: every city mentioned in a post lights up.'" :canonicalURL="'https://cptx.ee/addons/places/'" :lang="'en'" :ogType="'website'">
   <div class="list-container addons">
-    <p class="addons-crumb"><a href="/addons/">addons</a> / city lights</p>
+    <p class="addons-crumb"><a href="/pockets/">pockets</a> / city lights</p>
     <h1 class="addons-title">city lights</h1>
     <p class="hm-stats">{{ placeCount }} places · {{ mentions }} mentions · {{ yearLabel }}</p>
 
@@ -12,7 +12,6 @@
     </div>
 
     <div class="pl-wrap" v-html="svg"></div>
-    <p class="hm-legend">brighter and bigger = mentioned more often · tap a light</p>
 
     <div v-if="hasSelected" id="place" class="hm-day">
       <h2>{{ selected }} · {{ selPostCount }} posts</h2>
