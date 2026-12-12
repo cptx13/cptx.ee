@@ -29,7 +29,7 @@
           <span class="cc-top"><span class="cc-rank">{{ c.Rank }}</span><span>{{ c.Date }}</span></span>
           <span class="cc-name">{{ c.Name }}</span>
           <span class="cc-where">{{ c.Where }}</span>
-          <span class="cc-mark">CPTX <b>{{ c.CPTX }}</b></span>
+          <span class="cc-mark">CPTX <b>{{ c.CPTX }}</b>/4.00</span>
           <span class="cc-ls"><span v-for="s in c.Scores" class="cc-l" :title="s.Label" :aria-label="s.Label"><b>{{ s.Letter }}</b><i v-for="b in s.Beans" :class="b.Class"></i></span></span>
           <span v-if="c.HasBody" class="cc-open">read</span>
         </summary>

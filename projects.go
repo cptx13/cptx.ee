@@ -78,7 +78,7 @@ func loadCafes(dir string, withDrafts bool) ([]Cafe, error) {
 }
 
 var cafeSorts = []struct{ Key, Label string }{
-	{"score", "score"}, {"date", "date"}, {"c", "C"}, {"p", "P"}, {"t", "T"}, {"x", "X"},
+	{"score", "total"}, {"c", "C"}, {"p", "P"}, {"t", "T"}, {"x", "X"},
 }
 
 func cafeScore(c Cafe, k string) int {
@@ -95,7 +95,7 @@ func cafeScore(c Cafe, k string) int {
 
 // cptxAvg is the CPTX mark: the average of the four letters, as in the original reviews.
 func cptxAvg(c Cafe) string {
-	return strconv.FormatFloat(float64(c.C+c.P+c.T+c.X)/4, 'f', -1, 64)
+	return strconv.FormatFloat(float64(c.C+c.P+c.T+c.X)/4, 'f', 2, 64)
 }
 
 // dmy turns 2022-02-16 into 16.02.2022 (day, month, year).
@@ -150,7 +150,6 @@ func cafeCard(c Cafe) map[string]any {
 func buildCafeData(cs []Cafe, sortKey string) map[string]any {
 	list := append([]Cafe(nil), cs...)
 	switch sortKey {
-	case "date":
 	case "", "score":
 		sortKey = "score"
 		sort.SliceStable(list, func(i, j int) bool {
@@ -168,7 +167,7 @@ func buildCafeData(cs []Cafe, sortKey string) map[string]any {
 	rank, prev := 0, -1
 	for i, c := range list {
 		card := cafeCard(c)
-		if sortKey != "date" {
+		{
 			v := c.C + c.P + c.T + c.X
 			if sortKey != "score" {
 				v = cafeScore(c, sortKey)
@@ -177,8 +176,6 @@ func buildCafeData(cs []Cafe, sortKey string) map[string]any {
 				rank, prev = i+1, v
 			}
 			card["Rank"] = "#" + strconv.Itoa(rank)
-		} else {
-			card["Rank"] = "No. " + c.Number
 		}
 		cards = append(cards, card)
 	}
