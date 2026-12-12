@@ -1466,3 +1466,16 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 
 /* Redesign: the title is /cptx, slanted */
 .header-title a { font-style: italic; letter-spacing: -.02em; }
+
+/* Redesign: links pocket */
+.lk-views { font-family: var(--font-mono); font-size: small; display: flex; flex-wrap: wrap; gap: .3rem .2rem; }
+.lk-section { margin: 1.5rem 0; font-family: var(--font-mono); }
+.lk-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 1rem; margin: 0; padding-bottom: .5rem; border-bottom: 1px solid var(--code-border); }
+.lk-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .8rem; padding: .5rem 0; border-bottom: 1px solid var(--code-border); text-decoration: none; color: var(--content-primary); }
+.lk-date { color: var(--content-secondary); font-size: small; padding-top: .1rem; }
+.lk-row:hover .lk-title, .lk-link:hover .lk-title { text-decoration: underline; text-underline-offset: 3px; }
+.lk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); column-gap: 1.5rem; }
+.lk-link { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding: .5rem 0; border-bottom: 1px dashed var(--code-border); text-decoration: none; color: var(--content-primary); }
+.lk-marks { display: flex; gap: .6rem; font-size: small; white-space: nowrap; }
+.lk-star { color: var(--pk-accent, currentColor); }
+.lk-feed { color: var(--content-secondary); }

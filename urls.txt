@@ -630,6 +630,7 @@
 /pockets/
 /pockets/bedsidetable/
 /pockets/cheatsheet/
+/pockets/links/
 /pockets/weekendreads/
 /pockets/workbench/
 /pockets/workbench/512kb-club/

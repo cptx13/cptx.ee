@@ -29,7 +29,7 @@
     <ul>
       <li class="tree-root"><a href="/pockets/">/pockets</a></li>
       <li><a href="/pockets/bedsidetable/">bedside</a></li>
-      <li><a href="/pockets/cheatsheet/">links</a></li>
+      <li><a href="/pockets/links/">links</a></li>
       <li><a href="/addons/today/">on-this-day</a></li>
       <li><a href="/addons/map/">map</a></li>
       <li><a href="/addons/words/">words</a></li>

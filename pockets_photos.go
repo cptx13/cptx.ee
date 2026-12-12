@@ -52,8 +52,11 @@ func buildPocketsData(pocketPosts []*Post) []any {
 			meta += updated
 		}
 		href := "/pockets/" + pm.Slug + "/"
-		if pm.Slug == "weekendreads" { // AD-11: lives in /addons/reads/ now
-			href, meta = "/addons/reads/", readsSummary(siteReads)
+		if pm.Slug == "weekendreads" { // redesign: kept articles live in the links pocket
+			continue
+		}
+		if pm.Slug == "cheatsheet" { // redesign: links + kept + latest in one page
+			href, meta = "/pockets/links/", linksSummary(siteReads)
 		}
 		if pm.Slug == "workbench" { // projects + guides, data/workbench/
 			meta = workbenchSummary(siteProjects)
