@@ -1424,7 +1424,7 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .hub { border-top: 1px solid var(--code-border); margin: 1rem 0 2rem; font-family: var(--font-mono); }
 .hub-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--code-border); text-decoration: none; color: var(--content-primary); }
 .hub-row:hover .hub-name { text-decoration: underline; text-underline-offset: 3px; }
-.hub-meta { color: var(--content-secondary); font-size: small; text-align: right; }
+.hub-meta { color: var(--content-secondary); font-size: small; text-align: right; white-space: nowrap; }
 .hub-soon { color: var(--content-secondary); }
 .nl-issues { margin-top: 2rem; }
 

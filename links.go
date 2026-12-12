@@ -115,6 +115,9 @@ func buildLinksData(reads []Read, cache *FeedCache, q url.Values) map[string]any
 		}
 		by := r.Author
 		if h := readHost(r.URL); h != "" {
+			if h == "xn--gckvb8fzb.com" {
+				h = "マリウス.com"
+			}
 			if by != "" {
 				by += " · "
 			}
