@@ -59,7 +59,7 @@ func linkHost(s string) string {
 
 func keptDate(k string) string {
 	if len(k) == 10 {
-		return dmy(k)
+		return k[8:10] + "." + k[5:7] + "." + k[2:4]
 	}
 	if len(k) == 7 {
 		return k[5:7] + "." + k[0:4]
