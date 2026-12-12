@@ -1600,3 +1600,34 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 @media (max-width: 420px) { .header-tools { gap: .7rem; } .ht { font-size: .8rem; } }
 .site-footer.sf { flex: 1 1 100%; width: 100%; }
 .site-footer.sf a { margin: 0; }
+
+/* === Monochrome accents and a bone light theme (2026-12-12) ===
+   No yellow or orange: the accent is the text colour; heat scales are grey ramps. */
+:root { --pk-accent: var(--content-primary); }
+html:not(.dark) {
+    --content-primary: rgb(38, 35, 31);
+    --content-secondary: rgb(112, 106, 97);
+    --background: rgb(244, 240, 231);
+    --code-background: rgb(237, 232, 221);
+    --code-border: rgb(221, 214, 200);
+}
+.dark { --pk-accent: var(--content-primary); }
+.hm-l1, html:not(.dark) .hm-l1 { background: color-mix(in srgb, var(--content-primary) 25%, transparent); }
+.hm-l2, html:not(.dark) .hm-l2 { background: color-mix(in srgb, var(--content-primary) 45%, transparent); }
+.hm-l3, html:not(.dark) .hm-l3 { background: color-mix(in srgb, var(--content-primary) 70%, transparent); }
+.hm-l4, html:not(.dark) .hm-l4 { background: var(--content-primary); box-shadow: none; }
+.pl-glow, html:not(.dark) .pl-glow { fill: var(--content-secondary); }
+.pl-light, html:not(.dark) .pl-light { fill: var(--content-primary); stroke: var(--background); }
+.wd-l1, html:not(.dark) .wd-l1 { background: color-mix(in srgb, var(--content-primary) 8%, transparent); }
+.wd-l2, html:not(.dark) .wd-l2 { background: color-mix(in srgb, var(--content-primary) 16%, transparent); }
+.wd-l3, html:not(.dark) .wd-l3 { background: color-mix(in srgb, var(--content-primary) 28%, transparent); }
+.wd-l4, html:not(.dark) .wd-l4 { background: color-mix(in srgb, var(--content-primary) 45%, transparent); color: var(--background) !important; }
+.wd-l5, html:not(.dark) .wd-l5 { background: var(--content-primary); color: var(--background) !important; box-shadow: none; }
+.wd-bar-fill, html:not(.dark) .wd-bar-fill { background: var(--content-primary); }
+.sr-snippet mark { background: color-mix(in srgb, var(--content-primary) 18%, transparent); }
+.kiosk-p0, .kiosk-p2, .kiosk-p4 { background: #efe9dd; color: #26231f !important; outline: 1px solid rgba(0, 0, 0, .08); }
+.kiosk-p1, .kiosk-p3 { background: #26231f; color: #efe9dd !important; outline: 1px solid rgba(255, 255, 255, .08); }
+.kiosk-p0 .kiosk-mast-no, .kiosk-p1 .kiosk-mast-no, .kiosk-p2 .kiosk-mast-no, .kiosk-p3 .kiosk-mast-no, .kiosk-p4 .kiosk-mast-no { color: inherit; opacity: .7; }
+.kiosk-issue { box-shadow: 0 4px 10px rgba(0, 0, 0, .15); }
+.nl-kiosk { margin-top: 1.6rem; }
+@media print { html:not(.dark) { --content-primary: #000; --background: #fff; } }

@@ -23,10 +23,15 @@
       <p class="nl-note">Sign-up opens soon. Only your email address is kept; you confirm by email first, and every email has a one-click unsubscribe. <a class="nl-how" href="/legaldocs/privacy/#newsletter">How the newsletter works&nbsp;→</a></p>
     </form>
 
-    <nav class="hub nl-issues" aria-label="Issues">
-      <a v-for="issue in issues" class="hub-row" :href="issue.Path"><span class="hub-name">{{ issue.Title }}</span><span class="hub-meta">{{ issue.Label }} · {{ issue.Date }}</span></a>
-      <a class="hub-row" href="/newsletter/kiosk/"><span class="hub-name">kiosk</span><span class="hub-meta">every issue as a cover</span></a>
-    </nav>
+    <div class="kiosk nl-kiosk" aria-label="Issues">
+      <KioskCover v-for="issue in issues" :issue="issue"></KioskCover>
+      <div v-if="!hasIssues" class="kiosk-issue kiosk-ghost">
+        <span class="kiosk-mast">cptx<span class="kiosk-mast-no">01</span></span>
+        <span class="kiosk-no">issue 01</span>
+        <span class="kiosk-head">coming soon</span>
+        <span class="kiosk-date">the first issue is on its way</span>
+      </div>
+    </div>
   </div>
 </AppLayout>
 </template>

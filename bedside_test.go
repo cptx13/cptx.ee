@@ -28,7 +28,7 @@ func TestLinkBedside(t *testing.T) {
 		`<li class="bs-book"><a class="bs-cover" href="/archives/library/kc/"`,
 		`<img src="/archives/library/covers/kc.jpg" alt="" width="40" height="60"`,
 		`<a href="/archives/library/kc/"><em>Kitchen Confidential</em></a> (2000) by Anthony Bourdain`,
-		`<li><em>Butter</em> (2017) by Asako Yuzuki</li>`,                               // different author: left alone
+		`<li><em>Butter</em> (2017) by Asako Yuzuki</li>`,                                                                          // different author: left alone
 		`<li class="bs-book"><span class="bs-txt"><span><a href="/archives/library/wm/"><em>Watchmen: The Deluxe Edition</em></a>`, // no cover: linked line, no image
 		`<a href="/archives/library/eye/"><em>The Eye of the Bedlam Bride</em></a>`,
 	} {

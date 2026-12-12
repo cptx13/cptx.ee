@@ -341,7 +341,7 @@ func main() {
 
 	// Newsletter (batch K): what the digest is, the sign-up form and the kiosk of past issues
 	must(routes.GET("newsletter", "/newsletter/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		renderPage(w, engine, "NewsletterPage", newsletterData(published, 3))
+		renderPage(w, engine, "NewsletterPage", newsletterData(published, 0))
 	})))
 	// Spanish versions of the issues: /newsletter/<n>/es/
 	must(routes.GET("newsletter.es", "/newsletter/{slug}/es/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -362,7 +362,7 @@ func main() {
 		}
 		// where Buttondown sends readers after signing up and after confirming
 		if notice, ok := newsletterNotices[m.Params["slug"]]; ok {
-			d := newsletterData(published, 3)
+			d := newsletterData(published, 0)
 			d["notice"], d["noticeTitle"] = notice[1], notice[0]
 			renderPage(w, engine, "NewsletterPage", d)
 			return

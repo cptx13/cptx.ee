@@ -138,11 +138,11 @@ func issueCountLabel(n int) string {
 // panel's ground), one palette per issue in turn. CSS classes kiosk-p0…p4 set
 // the matching text colours.
 var coverPalettes = [][4]string{
-	{"#ffd166", "#e85d04", "#9d0208", "#fff1d0"}, // amber paper
-	{"#1d1a14", "#ffb703", "#e85d04", "#3a2a0c"}, // ink paper
-	{"#fff1d0", "#f48c06", "#6b4a12", "#fbb454"}, // cream paper
-	{"#e85d04", "#ffd166", "#3a2a0c", "#9d0208"}, // orange paper
-	{"#6b4a12", "#ffd166", "#e85d04", "#3a2a0c"}, // bronze paper
+	{"#efe9dd", "#26231f", "#8a8378", "#d9d1c2"}, // bone paper
+	{"#26231f", "#efe9dd", "#8a8378", "#3a3631"}, // ink paper
+	{"#d9d1c2", "#26231f", "#6f685e", "#efe9dd"}, // stone paper
+	{"#4a453e", "#efe9dd", "#b8b0a2", "#26231f"}, // graphite paper
+	{"#f6f2ea", "#4a453e", "#26231f", "#d9d1c2"}, // white bone paper
 }
 
 // coverArt draws an issue's cover as an inline SVG (viewBox 150×200) behind
