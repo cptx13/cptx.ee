@@ -125,6 +125,7 @@
 /archives/films/war-of-the-rohirrim/
 /archives/library/
 /archives/library/8gd3azrohq/
+/archives/library/9780006546283/
 /archives/library/9780007432905/
 /archives/library/9780007562251/
 /archives/library/9780008376109/
@@ -170,6 +171,7 @@
 /archives/library/9780349019253/
 /archives/library/9780356514215/
 /archives/library/9780356514253/
+/archives/library/9780385669900/
 /archives/library/9780393356250/
 /archives/library/9780394502694/
 /archives/library/9780399590450/
@@ -213,6 +215,7 @@
 /archives/library/9781350352896/
 /archives/library/9781350515857/
 /archives/library/9781350573161/
+/archives/library/9781398855632/
 /archives/library/9781399601320/
 /archives/library/9781399607766/
 /archives/library/9781399617208/
