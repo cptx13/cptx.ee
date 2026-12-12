@@ -1,7 +1,7 @@
 ---
 title: "Privacy policy"
 author: cptx
-date: 2026-12-06
+date: 2026-12-12
 draft: false
 lang: en
 summary: "What cptx.ee collects about you (almost nothing), who else is involved, and your rights."
@@ -60,7 +60,7 @@ The newsletter is everything sent to subscribers by email. Most weeks that is an
 
 ## Links to other sites
 
-Posts and pockets link to other websites, and the contact page links to my profiles elsewhere. Once you follow a link you are on their site and under their rules. The cheatsheet's reading list is fetched by the server, so reading it here does not contact those sites.
+Posts and pockets link to other websites, and the contact page links to my profiles elsewhere. Once you follow a link you are on their site and under their rules. The feed in the links pocket is fetched by the server, so reading it here does not contact those sites.
 
 ## Your rights
 

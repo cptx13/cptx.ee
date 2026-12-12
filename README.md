@@ -12,13 +12,10 @@ Read the rest in the **[manifesto](https://cptx.ee/manifesto/)**.
 
 | Section | What it is |
 |---|---|
-| [croquis](https://cptx.ee/categories/croquis/) | Short prose |
-| [rimas](https://cptx.ee/rimas/) | Poems |
-| [recuerdos](https://cptx.ee/categories/recuerdos/) | Daily memories, 2021–2024 (a closed series of 1,000+ entries) |
-| [photos](https://cptx.ee/photos/) | Photographs by place and year |
-| [addons](https://cptx.ee/addons/) | Playful views of the archive: a heatmap of every post, on this day, city lights, most used words, the articles I kept next to the latest from the blogs I follow, and readers |
-| [pockets](https://cptx.ee/pockets/) | Things I carry around: books I'm reading, links, and the workbench, my projects with a guide each |
-| [archives](https://cptx.ee/archives/) | The books I wrote, a library of the books Merzeede and I own, our vinyl records, our films, and the loops I run, drawn on maps of Tallinn |
+| [writing](https://cptx.ee/writing/) | Every post in one list: [croquis](https://cptx.ee/categories/croquis/) (short prose), [rimas](https://cptx.ee/rimas/) (poems) and [recuerdos](https://cptx.ee/categories/recuerdos/) (daily memories, 2021–2024, a closed series of 1,000+ entries) |
+| [archives](https://cptx.ee/archives/) | The books I wrote, a library of the books Merzeede and I own, our vinyl records, our films, the photos, and the loops I run, drawn on maps of Tallinn |
+| [pockets](https://cptx.ee/pockets/) | Things I carry around: books I'm reading, [links](https://cptx.ee/pockets/links/) (with the articles I kept and the latest from the blogs I follow), and other ways into the writing: on this day, a map of every post, the words I use most, city lights and readers |
+| [projects](https://cptx.ee/projects/) | [Café con C](https://cptx.ee/projects/cafe-con-c/), every street in Tallinn, and the builds and sites, each with a guide |
 | [newsletter](https://cptx.ee/newsletter/) | A weekly issue by email, in English and Spanish; every issue is kept on the [kiosk](https://cptx.ee/newsletter/kiosk/) |
 
 New croquis and rimas are also published as an [RSS feed](https://cptx.ee/index.xml), and the site can be searched at [/search](https://cptx.ee/search/).
@@ -27,7 +24,7 @@ New croquis and rimas are also published as an [RSS feed](https://cptx.ee/index.
 
 A small Go server renders markdown into HTML pages. No JavaScript framework, no database and no trackers; the few scripts are small, plain JavaScript, and every page works without them. The site counts its own readers (daily totals only, no cookies): see [readers](https://cptx.ee/addons/readers/).
 
-- **Stack:** Go, [htmlc](https://github.com/dhamidi/htmlc) (server-side `.vue` templates), [dispatch](https://github.com/dhamidi/dispatch) (routing), [goldmark](https://github.com/yuin/goldmark) (markdown) and [gofeed](https://github.com/mmcdole/gofeed) (reads the blogs I follow for [reads](https://cptx.ee/addons/reads/)).
+- **Stack:** Go, [htmlc](https://github.com/dhamidi/htmlc) (server-side `.vue` templates), [dispatch](https://github.com/dhamidi/dispatch) (routing), [goldmark](https://github.com/yuin/goldmark) (markdown) and [gofeed](https://github.com/mmcdole/gofeed) (reads the blogs I follow for [links](https://cptx.ee/pockets/links/)).
 - **Writing** happens in an [Obsidian](https://obsidian.md/) vault; published pieces are copied here as markdown under `content/`.
 - **AI:** the code and the machinery are built and maintained with the help of AI ([Claude](https://claude.ai) and the agent on exe.dev). The texts are not: AI may fix frontmatter, filenames and links, never the writing. See [*The apprentice and the brooms*](https://cptx.ee/croquis/202611291/).
 - **Hosting:** an [exe.dev](https://exe.dev) VM checks this repository every minute. When `main` moves, it builds the new version, swaps it in only if it starts and answers its health check, and keeps the previous one otherwise.
@@ -47,10 +44,11 @@ content/*.md ──► GitHub (main) ──► check ──► VM pulls, builds,
 |---|---|
 | `content/` | Posts (`posts/croquis` holds croquis and rimas, told apart by `categories`; `posts/recuerdos`), pockets (bedsidetable, cheatsheet), manifesto, legal docs, newsletter issues |
 | `pages/`, `components/` | Page templates (`.vue`, rendered on the server) |
-| `static/` | CSS, small JS files, fonts, icons |
+| `static/` | CSS, small JS files, icons (no web fonts: system font stacks) |
 | `data/library/` | The library: Libib export, shelves, overrides, generated `books.json`; the vinyl list `vinyl.csv` and generated `vinyl.json`; the film list `films.csv` and generated `films.json` |
 | `data/runs/` | One JSON file per run: title, distance, the loop and its map as SVG paths, the places along the way (made by `scripts/runs-import.py`) |
-| `data/reads.tsv` | Articles I kept (title, author, link), shown on `/addons/reads/` |
+| `data/reads.tsv` | Articles I kept (title, author, link), shown on `/pockets/links/` |
+| `data/cafes/` | One markdown file per café of Café con C (`_template.md` shows the fields) |
 | `data/workbench/` | One markdown file per project: hardware, software, guide, notes |
 | `main.go` | Startup and routes |
 | `content.go` | Markdown loading, frontmatter, post IDs and URLs |
@@ -67,6 +65,8 @@ content/*.md ──► GitHub (main) ──► check ──► VM pulls, builds,
 | `legal.go` | `/legaldocs/` (privacy — including the newsletter —, cookies, how the site works) |
 | `feeds.go`, `reads.go` | The blogs' feeds and `/addons/reads/` (kept + latest) |
 | `workbench.go` | `/pockets/workbench/` and one guide page per project |
+| `projects.go` | `/projects/` (featured, builds, sites) and `/projects/cafe-con-c/` |
+| `links.go` | `/pockets/links/`: the cheatsheet links, kept articles and the latest from the feeds |
 | `photos.go`, `pockets_photos.go` | Photos, pockets |
 | `scripts/` | `check.sh`, URL snapshot, smoke test, link check, library import, newsletter draft/send, Lighthouse |
 | `*.service`, `*.timer`, `deploy.sh` | How the VM runs and deploys the site |
