@@ -30,6 +30,10 @@ type Cafe struct {
 
 var siteCafes []Cafe
 
+// cafeNext are the places waiting for their review (Carlos, 2026-12-12).
+var cafeNext = []string{"Rocket Bean", "Rohe", "Nihe", "Pulla", "Värav", "T-35", "Kopli Köök", "Karjase Sai", "Fika",
+	"F-Hoone", "Fotografiska", "Patarein Pagar", "Piko", "Colab", "Röst", "Caffeine Reval", "Kokomo", "Read Raamatupood"}
+
 func loadCafes(dir string, withDrafts bool) ([]Cafe, error) {
 	files, err := filepath.Glob(filepath.Join(dir, "*.md"))
 	if err != nil {
@@ -74,7 +78,7 @@ func loadCafes(dir string, withDrafts bool) ([]Cafe, error) {
 }
 
 var cafeSorts = []struct{ Key, Label string }{
-	{"date", "date"}, {"cptx", "cptx"}, {"c", "C"}, {"p", "P"}, {"t", "T"}, {"x", "X"}, {"city", "city"}, {"name", "name"},
+	{"score", "by score"}, {"date", "by date"}, {"c", "C"}, {"p", "P"}, {"t", "T"}, {"x", "X"},
 }
 
 func cafeScore(c Cafe, k string) int {
@@ -123,8 +127,16 @@ func cafeCard(c Cafe) map[string]any {
 		L string
 		N int
 	}{{"C", c.C}, {"P", c.P}, {"T", c.T}, {"X", c.X}} {
+		var beans []any
+		for i := 1; i <= 4; i++ {
+			cls := "bean"
+			if i > s.N {
+				cls = "bean off"
+			}
+			beans = append(beans, map[string]any{"Class": cls})
+		}
 		scores = append(scores, map[string]any{
-			"Letter": s.L, "Dots": dots(s.N), "Label": names[s.L] + " " + strconv.Itoa(s.N) + " of 4",
+			"Letter": s.L, "Name": names[s.L], "N": s.N, "Beans": beans, "Label": names[s.L] + " " + strconv.Itoa(s.N) + " of 4",
 		})
 	}
 	return map[string]any{
@@ -138,26 +150,41 @@ func cafeCard(c Cafe) map[string]any {
 func buildCafeData(cs []Cafe, sortKey string) map[string]any {
 	list := append([]Cafe(nil), cs...)
 	switch sortKey {
-	case "cptx":
+	case "date":
+	case "", "score":
+		sortKey = "score"
 		sort.SliceStable(list, func(i, j int) bool {
 			return list[i].C+list[i].P+list[i].T+list[i].X > list[j].C+list[j].P+list[j].T+list[j].X
 		})
 	case "c", "p", "t", "x":
 		sort.SliceStable(list, func(i, j int) bool { return cafeScore(list[i], sortKey) > cafeScore(list[j], sortKey) })
-	case "city":
-		sort.SliceStable(list, func(i, j int) bool { return list[i].City < list[j].City })
-	case "name":
-		sort.SliceStable(list, func(i, j int) bool { return strings.ToLower(list[i].Name) < strings.ToLower(list[j].Name) })
 	default:
-		sortKey = "date"
+		sortKey = "score"
+		sort.SliceStable(list, func(i, j int) bool {
+			return list[i].C+list[i].P+list[i].T+list[i].X > list[j].C+list[j].P+list[j].T+list[j].X
+		})
 	}
 	var cards, sorts []any
-	for _, c := range list {
-		cards = append(cards, cafeCard(c))
+	rank, prev := 0, -1
+	for i, c := range list {
+		card := cafeCard(c)
+		if sortKey != "date" {
+			v := c.C + c.P + c.T + c.X
+			if sortKey != "score" {
+				v = cafeScore(c, sortKey)
+			}
+			if v != prev {
+				rank, prev = i+1, v
+			}
+			card["Rank"] = "#" + strconv.Itoa(rank)
+		} else {
+			card["Rank"] = "No. " + c.Number
+		}
+		cards = append(cards, card)
 	}
 	for _, s := range cafeSorts {
 		href := "/projects/cafe-con-c/"
-		if s.Key != "date" {
+		if s.Key != "score" {
 			href += "?sort=" + s.Key
 		}
 		sorts = append(sorts, map[string]any{"Label": s.Label, "Href": href, "Active": s.Key == sortKey})
@@ -168,7 +195,11 @@ func buildCafeData(cs []Cafe, sortKey string) map[string]any {
 			cities[c.City] = true
 		}
 	}
-	return map[string]any{"cafes": cards, "count": len(list), "hasCafes": len(list) > 0, "sorts": sorts, "cityCount": len(cities)}
+	var next []any
+	for _, n := range cafeNext {
+		next = append(next, n)
+	}
+	return map[string]any{"cafes": cards, "count": len(list), "hasCafes": len(list) > 0, "sorts": sorts, "cityCount": len(cities), "next": next}
 }
 
 // projectKinds sorts the workbench projects into the categories of /projects/.

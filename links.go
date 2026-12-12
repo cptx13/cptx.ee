@@ -105,7 +105,7 @@ func buildLinksData(reads []Read, cache *FeedCache, q url.Values) map[string]any
 				"Kept": keptBy[l.Host], "HasKept": keptBy[l.Host] > 0, "InFeed": feedHosts[l.Host],
 			})
 		}
-		secs = append(secs, map[string]any{"Title": s.Title, "Count": len(s.Links), "Links": rows})
+		secs = append(secs, map[string]any{"Title": s.Title, "Slug": s.Slug, "Anchor": "#" + s.Slug, "Count": len(s.Links), "Links": rows})
 	}
 
 	var kept []any
@@ -127,8 +127,11 @@ func buildLinksData(reads []Read, cache *FeedCache, q url.Values) map[string]any
 	}
 
 	var latest []any
-	if cache != nil && view == "latest" {
-		for _, it := range cache.Items {
+	if cache != nil && (view == "latest" || view == "all") {
+		for i, it := range cache.Items {
+			if view == "all" && i >= 5 {
+				break
+			}
 			latest = append(latest, map[string]any{
 				"Date": it.Date.Format("02.01.06"), "Title": it.Title, "URL": it.Link, "Source": it.Source,
 				"Kept": keptKey[linkKey(it.Link)],
@@ -139,16 +142,15 @@ func buildLinksData(reads []Read, cache *FeedCache, q url.Values) map[string]any
 	views := []any{
 		map[string]any{"Label": "all", "N": strconv.Itoa(total), "Href": "/pockets/links/", "Active": view == "all"},
 		map[string]any{"Label": "★ kept", "N": strconv.Itoa(len(reads)), "Href": "/pockets/links/?view=kept", "Active": view == "kept"},
-		map[string]any{"Label": "latest", "N": strconv.Itoa(len(feedSources)) + " feeds", "Href": "/pockets/links/?view=latest", "Active": view == "latest"},
-	}
-	for _, s := range sections {
-		views = append(views, map[string]any{"Label": s.Slug, "N": strconv.Itoa(len(s.Links)), "Href": "/pockets/links/?view=" + s.Slug, "Active": view == s.Slug})
+		map[string]any{"Label": "◉ feed", "N": strconv.Itoa(len(feedSources)), "Href": "/pockets/links/?view=latest", "Active": view == "latest"},
 	}
 
 	return map[string]any{
 		"views": views, "sections": secs,
 		"showKept": view == "all" || view == "kept", "kept": kept, "keptMore": view == "all" && len(reads) > 5,
-		"keptCount": len(reads), "showLatest": view == "latest", "latest": latest, "noLatest": len(latest) == 0,
+		"keptCount": len(reads), "showLatest": view == "latest" || view == "all", "latest": latest, "noLatest": len(latest) == 0,
+		"latestMore": view == "all" && cache != nil && len(cache.Items) > 5, "feedCount": len(feedSources), "linkCount": total,
+		"showLinks": view != "kept" && view != "latest",
 	}
 }
 
