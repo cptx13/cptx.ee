@@ -1598,3 +1598,5 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .ht:hover, .ht:focus-visible { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media print { .ht { display: none; } }
 @media (max-width: 420px) { .header-tools { gap: .7rem; } .ht { font-size: .8rem; } }
+.site-footer.sf { flex: 1 1 100%; width: 100%; }
+.site-footer.sf a { margin: 0; }
