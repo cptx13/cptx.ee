@@ -29,7 +29,7 @@ func TestLinkBedside(t *testing.T) {
 		`<img src="/archives/library/covers/kc.jpg" alt="" width="40" height="60"`,
 		`<a href="/archives/library/kc/"><em>Kitchen Confidential</em></a> (2000) by Anthony Bourdain`,
 		`<li><em>Butter</em> (2017) by Asako Yuzuki</li>`,                               // different author: left alone
-		`<li><a href="/archives/library/wm/"><em>Watchmen: The Deluxe Edition</em></a>`, // no cover: plain line, linked
+		`<li class="bs-book"><span class="bs-txt"><span><a href="/archives/library/wm/"><em>Watchmen: The Deluxe Edition</em></a>`, // no cover: linked line, no image
 		`<a href="/archives/library/eye/"><em>The Eye of the Bedlam Bride</em></a>`,
 	} {
 		if !strings.Contains(got, want) {
