@@ -130,8 +130,8 @@ img {
     --header-menu-side-gap: .5rem;
     --header-menu-top-gap: 1rem;
 
-    --font-body: 'JetBrains Mono', monospace;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-body: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+    --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
 
     --h1-margin-top: 2rem;
     --h1-margin-bottom: 1.5rem;
@@ -190,34 +190,6 @@ img {
 }
 
 /* === Fonts === */
-@font-face {
-    font-family: 'JetBrains Mono';
-    src: url('/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'JetBrains Mono';
-    src: url('/fonts/jetbrains-mono/JetBrainsMono-Bold.woff2') format('woff2');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'JetBrains Mono';
-    src: url('/fonts/jetbrains-mono/JetBrainsMono-Italic.woff2') format('woff2');
-    font-weight: 400;
-    font-style: italic;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'JetBrains Mono';
-    src: url('/fonts/jetbrains-mono/JetBrainsMono-BoldItalic.woff2') format('woff2');
-    font-weight: 700;
-    font-style: italic;
-    font-display: swap;
-}
 
 /* === Colors (default) === */
 :root {
@@ -372,19 +344,25 @@ hr {
   margin-right: var(--header-menu-side-gap);
 }
 
-.header-menu {
+/* Redesign: the menu is a tree — each section a column, its pages under it */
+.tree {
   display: grid;
-  grid-template-columns: repeat(4, max-content);
-  column-gap: var(--header-menu-side-gap);
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 1.1rem .75rem;
   padding-top: var(--header-menu-top-gap);
+  font-family: var(--font-mono);
+  font-size: small;
 }
-
-/* menu rows: 3 · 4 · 3 — each row starts in the first column */
-.header-menu .menu-row { grid-column: 1; }
-
-@media (max-width: 380px) {
-  .header-menu p { margin-right: 0; }
-}
+.tree ul { list-style: none; margin: 0; padding: 0; }
+.tree li { margin: 0 0 .15rem; white-space: nowrap; color: var(--content-secondary); }
+.tree li:not(.tree-root)::before { content: "├ "; color: var(--code-border); }
+.tree li:last-child:not(.tree-root)::before { content: "└ "; }
+.tree .tree-root { margin-bottom: .3rem; }
+.tree .tree-root a { color: var(--content-primary); }
+.tree a { color: inherit; }
+.tree a:hover { color: var(--content-primary); }
+.header-tools { display: flex; gap: .5rem; }
+a.theme-toggle { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
 
 .header-title {
   font-size: 2.6em;
@@ -1291,28 +1269,7 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 
 /* ==== Batch L: design refresh (D-01…D-06) ==== */
 /* D-01: a reading face for post text; the mono stays for menus, titles, dates and lists */
-@font-face {
-    font-family: 'Literata';
-    src: url('/fonts/literata/Literata-Regular.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'Literata';
-    src: url('/fonts/literata/Literata-Italic.woff2') format('woff2');
-    font-weight: 400;
-    font-style: italic;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'Literata';
-    src: url('/fonts/literata/Literata-SemiBold.woff2') format('woff2');
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-}
-:root { --font-read: 'Literata', Georgia, 'Times New Roman', serif; }
+:root { --font-read: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif; }
 .single-content {
     font-family: var(--font-read);
     font-size: 1.12em;
@@ -1451,3 +1408,10 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .rn-nav { display: flex; justify-content: space-between; gap: 1em; margin-top: 2em; }
 .ar-runs .rn-shape { width: 100%; height: 100%; }
 .ar-runs .rn-shape path { stroke-width: 6; }
+
+/* Redesign: home shows the latest posts; /writing/ holds the full list */
+.home-all { font-family: var(--font-mono); font-size: small; margin-top: 1rem; }
+.home-all a, .writing-sections a { color: inherit; }
+.writing-sections { font-family: var(--font-mono); font-size: small; color: var(--content-secondary); margin: .25rem 0 1.5rem; }
+.writing-sections a { color: var(--content-primary); }
+.writing-n { color: var(--content-secondary); }

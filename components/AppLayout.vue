@@ -22,7 +22,6 @@
   <meta name="twitter:card" content="summary">
   <link rel="alternate" type="application/rss+xml" title="cptx — croquis" href="/index.xml">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-  <link rel="preload" href="/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css" media="all">
 </head>
 <body>

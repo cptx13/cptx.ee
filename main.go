@@ -279,13 +279,39 @@ func main() {
 
 	must(routes.GET("home", "/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		otd, hasOTD := homeOnThisDay(addonIdx, time.Now())
+		latest := allPostsForPool
+		if len(latest) > 10 {
+			latest = latest[:10]
+		}
 		data := map[string]any{
-			"posts":        toPostList(allPostsForPool),
+			"posts":        toPostList(latest),
 			"postCount":    postCount,
 			"onThisDay":    otd,
 			"hasOnThisDay": hasOTD,
 		}
 		renderPage(w, engine, "HomePage", data)
+	})))
+
+	// Redesign: every post in one list (croquis, rimas, recuerdos), with the home's filter and random
+	writingCount := func(prefix string) int {
+		n := 0
+		for _, p := range allPostsForPool {
+			if strings.HasPrefix(p.Path, prefix) {
+				n++
+			}
+		}
+		return n
+	}
+	croquisCount, rimasCount, recuerdosCount := writingCount("/croquis/"), writingCount("/rimas/"), writingCount("/recuerdos/")
+	must(routes.GET("writing", "/writing/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		data := map[string]any{
+			"posts":          toPostList(allPostsForPool),
+			"postCount":      postCount,
+			"croquisCount":   croquisCount,
+			"rimasCount":     rimasCount,
+			"recuerdosCount": recuerdosCount,
+		}
+		renderPage(w, engine, "WritingPage", data)
 	})))
 
 	// Manifesto
