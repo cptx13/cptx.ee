@@ -1585,3 +1585,8 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 .sf-line > * + *::before { content: "·"; display: inline-block; margin: 0 .6em; color: var(--content-secondary); text-decoration: none; }
 .sf-line a { color: var(--content-primary); }
 .sf-line span a { color: inherit; }
+/* keep the badge on the same line as the links on desktop */
+.site-footer.sf { flex-wrap: nowrap; gap: 1rem; }
+.sf-line { flex: 1 1 auto; min-width: 0; }
+.sf-badge img { width: 150px; height: 19px; }
+@media (max-width: 680px) { .site-footer.sf { flex-wrap: wrap; } }
