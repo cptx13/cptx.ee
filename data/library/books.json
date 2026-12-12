@@ -8175,7 +8175,7 @@
   "own": false,
   "own_rank": 0,
   "buy": "",
-  "cover": "",
+  "cover": "yes",
   "openlibrary": "",
   "google": ""
  },
@@ -8198,7 +8198,7 @@
   "own": false,
   "own_rank": 0,
   "buy": "",
-  "cover": "",
+  "cover": "yes",
   "openlibrary": "",
   "google": ""
  },
@@ -8211,8 +8211,8 @@
   "series": "",
   "author": "Doris Lessing",
   "publisher": "Flamingo",
-  "year": 1733,
-  "first_year": 0,
+  "year": 0,
+  "first_year": 1986,
   "pages": 96,
   "lang": "en",
   "subjects": [],
@@ -8221,8 +8221,8 @@
   "own": false,
   "own_rank": 0,
   "buy": "",
-  "cover": "",
-  "openlibrary": "",
+  "cover": "yes",
+  "openlibrary": "https://openlibrary.org/works/OL31221W",
   "google": ""
  }
 ]
