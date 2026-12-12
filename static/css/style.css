@@ -1592,3 +1592,9 @@ html:not(.dark) .wd-bar-fill { background: #f48c06; }
 @media (max-width: 680px) { .site-footer.sf { flex-wrap: wrap; } }
 .sf-line { font-size: .75rem; }
 .sf-line > * + *::before { margin: 0 .4em; }
+/* header tools as text: /random /search /light */
+.header-tools { gap: 1rem; align-items: baseline; }
+.ht { font: inherit; font-family: var(--font-mono); font-size: .85rem; color: var(--content-secondary); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
+.ht:hover, .ht:focus-visible { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media print { .ht { display: none; } }
+@media (max-width: 420px) { .header-tools { gap: .7rem; } .ht { font-size: .8rem; } }

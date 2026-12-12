@@ -5,7 +5,10 @@
   var button = document.getElementById("theme-toggle");
   function apply(theme) {
     root.classList.toggle("dark", theme === "dark");
-    if (button) button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    if (button) {
+      button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      button.textContent = theme === "dark" ? "/light" : "/dark";
+    }
   }
   apply(root.classList.contains("dark") ? "dark" : "light");
   if (button) {

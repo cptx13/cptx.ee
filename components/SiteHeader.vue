@@ -5,9 +5,9 @@
       <a href="/">/cptx</a>
     </h1>
     <div class="header-tools">
-      <a id="random-post-button" class="theme-toggle" href="/writing/" aria-label="Open a random post" title="random"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3h5v5h-2V6.41l-3.29 3.3-1.42-1.42L17.59 5H16V3Zm3 14h2v4h-5v-2h1.59l-3.3-3.29 1.42-1.42L19 17.59V17ZM3 7h3.59l8 8H21v2h-7.41l-8-8H3V7Zm0 10v-2h2.59l2-2 1.42 1.42L6.41 17H3Z"/></svg></a>
-      <a class="theme-toggle" href="/search/" aria-label="Search" title="search"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="light / dark">◐</button>
+      <a id="random-post-button" class="ht" href="/writing/" title="open a random post">/random</a>
+      <a class="ht" href="/search/" title="search the site">/search</a>
+      <button id="theme-toggle" class="ht" type="button" aria-label="Switch between light and dark theme">/light</button>
     </div>
   </div>
   <nav class="tree" aria-label="Main">
@@ -53,6 +53,8 @@
       <li><a href="/manifesto/">manifesto</a></li>
       <li><a href="/contact/">contact</a></li>
       <li><a href="/legaldocs/">legal</a></li>
+      <li><a href="/index.xml">rss</a></li>
+      <li><a href="https://github.com/cptx13/cptx.ee">source</a></li>
     </ul>
   </nav>
 </div>
