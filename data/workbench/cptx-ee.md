@@ -19,7 +19,7 @@ software: Go, htmlc, goldmark, GitHub Actions, Obsidian, Claude
 ## design
 
 - Plain HTML from Go templates, with a little JavaScript only where it helps: the theme switch, a random post, search.
-- System fonts and no web fonts, monochrome on bone or ink: every page stays under 512 KB ([512KB Club](https://512kb.club/), blue team).
+- System fonts and no web fonts, monochrome on bone or ink: every page stays under 512 KB ([512KB Club](https://512kb.club/), green team).
 - One tree menu for everything; dates as day.month.year.
 
 ## notes

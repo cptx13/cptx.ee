@@ -115,6 +115,7 @@ cptx.ee is a member of the [512KB Club](https://512kb.club/), a list of sites wh
 |---|---|---|
 | Joined, 30.11.2026 | 351.72 KB | blue (under 512 KB) |
 | 12.12.2026, after the redesign | 81.12 KB | green range (under 100 KB) |
+| Listed green, December 2026 | 98.22 KB (the club's count, with the favicons) | green (under 100 KB) |
 
 The redesign removed the web fonts and the full list of posts from the homepage. The current weight, measured again at every deploy, is on the [512KB Club project page](https://cptx.ee/pockets/workbench/512kb-club/).
 
